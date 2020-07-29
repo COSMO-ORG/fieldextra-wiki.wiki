@@ -1,8 +1,9 @@
 ### Fieldextra planning, with priorities and assigned tasks
 
 #### Release planning
-* **v13.1.0** : August 2019
-* **v13.2.0** : January 2020
+* **v13.3.0** : September 30, 2020
+* **v13.4.0** : December 31, 2020
+* **v13.5.0** : April 30, 2021
 
 #### Code development
 * [Bug corrections](#bug)
@@ -43,29 +44,50 @@
 
 ###### Priority high
 
-     + [-> 13.1.0] [jmb/CSCS;3d] [issue #40]
-       Detailed code profiling of COSMO-NExT system
-       > Find possible bottlenecks, optimize
-     + [-> 13.1.0] [jmb;3w] [issue #39]
-       Optimization of input
-       > reading and decoding input records is sequential
-       > proposed approache: read in advance
-
 ###### Priority medium
 
+     + Memory management optimization
+       > an estimated 20-30% of total time of COSMO-1E production is for memory access
+         (see https://github.com/COSMO-ORG/fieldextra/issues/235)
+       > in prepare_data() replace ty_out_store:values(n_gp,n_fd,n_vd) with something like
+         field(n_fd)%values(n_gp,n_vd) and perform on-demand copies independently for each 
+         field
      + [3d] Move sorting along time dimension from store_field() to generate_output()
        > in case the input records are sorted in decreasing date, the current 
          implementation is very inefficient: records are internally re-shuffled
          for each new contributing time plan (this is the case for some IFS files)
-     + [3d] Optimize stab_lookup (search algorithm, create different storage classes)
      + [1w] Avoid using strings as much as possible (tag component of ty_fld_id ...)
-     + [16-32w] Full code review, update/rewrite memory management
+     + [1w] Optimize fxtr_control
+       > use on-line cache of processed namelist
+       > review algorithms
+       > code profiling to detect possible optimizations
+     + [1-2w;with CSCS support] Evaluation of ScaleMP software, to use multiple
+       nodes as a single virtual shared memory system
+       > more threads (but how is the scaling?)
+     + [with CSCS support] I/O optimization
+       In memory communication, avoid unnecessary encoding / decoding cycle
+       > Some possibilities :
+         - In-memory communication using a NetCDF framework available at CSCS
+           (require to implement NetCDF input, which would be a side benefit)
+         - In-memory communication with ADIOS API (support: Jean Favre)
+         - In-memory communication with OASIS coupler
+
+###### Priority low
+
+     + Extend just on time mode
+       > Just on time also when time operator is used (at least a sub-category)
+       > Memory footprint optimization
+       > Load balance optimization
+       (note that load balance and memory footprint optimization can also be
+        achieved by using temporary files for temporal reduction)
+     + [2-4w] Introduce MPI based parallelism (maybe at product level first)
+     + Full code review, update/rewrite memory management
        > to support very large problems (>2.E7 hgrid size, >100 members)
        > to better use processor cache and to reduce memory stress 
        > to make the code GPU capable
        > review stack usage, avoid silent stacksize overflow
          (could lead to invisible corrupted data)
-     + [1w] Evaluate use of accelerator (GPU)
+     + Evaluate use of accelerator (GPU)
        > [mikko.partio@fmi.fi:
           We decode GRIB 1 and GRIB 2 simple packing with GPU's.
           The reason why we don't already do the encoding in GPUs is that decoding is
@@ -79,31 +101,6 @@
           Our implementation is quite simple and it is based on grib_api. There has been
           some talk of releasing the code as it is or to provide a patch to grib_api, but
           nothing has been decided so far.]
-     + [1-2w;with CSCS support] Evaluation of ScaleMP software, to use multiple
-       nodes as a single virtual shared memory system
-       > more threads (but how is the scaling?)
-       > relax the constraints on both available memory and memory throughput
-     + [2-4w] Introduce MPI based parallelism (maybe at product level first)
-
-###### Priority low
-
-     + Extend just on time mode
-       > Just on time also when time operator is used (at least a sub-category)
-       > Memory footprint optimization
-       > Load balance optimization
-       (note that load balance and memory footprint optimization can also be
-        achieved by using temporary files for temporal reduction)
-     + [with CSCS support] I/O optimization, in memory communication
-       > Some possibilities :
-         - In-memory communication using a NetCDF framework available at CSCS
-           (require to implement NetCDF input, which would be a side benefit)
-         - In-memory communication with ADIOS API (support: Jean Favre)
-         - In-memory communication with OASIS coupler
-         The first and second options are the prefered one, also because they are
-         compatible with the Sinergia project where Oli is involved (resources from
-         Sinergia could be available beginning 2015)
-       > Evaluate potential performance gains
-       > Evaluate ADIOS API
 
 
 ---------
@@ -220,6 +217,8 @@
        > add latest rttov library release
      + [jmb;2d] [issue #130]
        Update algorithms to compute HPBL and BRN (according to COSMO)
+     + [jmb;2d]
+       Improve multi-models support (default_model_name ...)
 
 ###### Priority medium
 
@@ -397,11 +396,11 @@
 
 ###### Priority high
 
-     + [-> 13.2.0] [jmb/bap;2w] [issue #149]
+     + [-> 13.3.0] [jmb/bap;2w] [issue #149]
        Continuous adaptation of operational environment
-     + [-> 13.2.0] [1w;with support of CSCS/DWD] [issue #48]
+     + [-> 13.3.0] [1w;with support of CSCS/DWD] [issue #48]
        Additional compiler for regression suite (ifort, PGI ...)
-     + [-> 13.2.0] [jmb/bap;4w] [issue #10]
+     + [-> 13.3.0] [jmb/bap;4w] [issue #10]
        Consolidate regression suite
        > Add tests of fx tools
        > Only compare min, max, mean, std, #missing
@@ -413,7 +412,7 @@
        > Reduce size of tests when meaningfull (but keep some large tests)
        > Integrate in new distributed environment (use Jenkins?)
        > Use / merge with COSMO model regression suite (?)
-     + [-> 13.2.0] [jmb/APND;1w] [issue #159]
+     + [-> 13.3.0] [jmb/APND;1w] [issue #159]
        > CMake based installation and packaging
 
 ###### Priority medium
@@ -482,16 +481,15 @@
 
 ###### Priority high
 
-     + [-> 13.2.0] [jmb;3d] [issue #12]
+     + [-> 13.4.0] [jmb;3d] [issue #12]
        Fieldextra life cycle
        > stakeholders: MeteoSwiss, COSMO (in particular DWD, USAM, ARPAE)
-       > collect feedback from users 
        > evaluate software life cycle in view of future applications  
          (e.g. horizontal grid with O(10^7) points, new hardware architectures)
        > possible significant developments : code consolidation, full ICON support,
          IO optimisation, MPI parallelism, re-write of memory management...
        > do not forget to remove unused features
-     + [-> 13.2.0] [jmb;3d] [issue #152]
+     + [-> 13.4.0] [jmb;3d] [issue #152]
        Fieldextra licensing issues 
 
 ###### Priority medium
