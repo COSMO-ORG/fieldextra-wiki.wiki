@@ -78,7 +78,5 @@
 **LICENCEES**
 
 .*Uzhydromet (Republic of Uzbekistan)*
-    Applications:   
-    Platform:       
     Focal point:    RHM
-    Users:    
+    Remarks:        World Bank project
