@@ -72,3 +72,9 @@
                     http://www.rscgroup.ru/en/our-projects/203-superkompyuter-rsk-tornado-v-rosgidromet
     Focal point:    Denis Blinov (denisblinov@ya.ru)
     Users:          D.Blinov, D.Alferov, E.Astakhova, M.Shatunova, A.Kirsanov, M.Nikitin
+
+.*Uzhydromet (Republic of Uzbekistan)*
+    Applications:   
+    Platform:       
+    Focal point:    RHM
+    Users:    
