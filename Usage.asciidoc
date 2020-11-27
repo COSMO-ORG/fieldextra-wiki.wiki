@@ -11,17 +11,18 @@
     Platform:       CRAY-XC30 / SUSE 11.3 / gfortran 4.8.2 (ECMWF)
                     Linux Fedora 20 and 24 (Arpae)
     Focal point:    Andrea Montani (amontani@arpae.it)
-    Users:          A.Montani, C.Marsigli
+    Users:          I. Cerenzia, C.Marsigli
 
 .*DWD*
-    Applications:   Clear Air Turbulence (Eddy Dissipation Parameter EDDP),
+    Applications:   Clear Air Turbulence (Eddy Dissipation Parameter EDP/EDDP),
                     Wind/T/QNH and FABEC for German Flight Control,
                     ICON-D2-EPS, ICON-EPS, ICON subdomain on regular grid,
-                    TIGGE LAM, verification
+                    ICON-EPS for TIGGE, verification
     Platform:       NEC Linux Cluster, Red-Hat-Linux, gcc and intel compiler
     Focal point:    Hermann Asensio (Hermann.Asensio@dwd.de)
-    Users:          H.Asensio, A.Barleben (developer), V.Stauch, F.Fundel, 
-                    C.Endler, R.Keane
+    Users:          H.Asensio, A.Barleben (developer), Johannes Schick,
+                    C.Endler, M. Denhard, C. Marsigli,
+                    V.Stauch, F.Fundel, 
 
 .*HNMS*
     Applications:   None, currently evaluating possible use
@@ -43,11 +44,13 @@
     Users:          P.Khain, A.Shtivelman
 
 .*MCH*
-    Applications:   INCA pre-processing, KENDA pre-processing, COSMO pre-processing,
+    Applications:   INCA pre-/post-processing, KENDA & COSMO pre-processing,
+                    interpolation of ICON pollen onto COSMO grid (LBC),
                     upscaling COSMO from 1.1km to 2.2km grid,
-                    COSMO & IFS product generator, COSMO-ART & Pollen post-processing,
+                    COSMO & IFS product generator,
+                    COSMO-ART & Pollen post-processing,
                     radar post-processing
-    Platform:       CRAY CS-Storm / Red Hat Enterprise 7.3 / gfortran 5.4.0
+    Platform:       CRAY CS-Storm / Red Hat Enterprise 7.7 / gfortran 8.3.0
     Focal point:    Jean-Marie Bettems (jean-marie.bettems@meteoswiss.ch)
     Users:          JM.Bettems (developer), P.Baumann (developer), A.Walser,
                     D.Leuenberger, A.Pauling, M.Buzzi, S.Trefalt

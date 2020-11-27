@@ -19,6 +19,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v13.2.0](#v13.2.0)
 * [v13.2.1](#v13.2.1)
 * [v13.2.2](#v13.2.2)
+* [v13.3.0](#v13.3.0)
 
 
 <a name="v11.0.0"></a>
@@ -790,4 +791,41 @@ _See file admin/HISTORY for a detailed list!_
 <a name="v13.2.2"></a>
 ### v13.2.2, released on 28.07.2020
 *Private MeteoSwiss release*
+
+<a name="v13.3.0"></a>
+### v13.3.0, released on 30.11.2020
+
+*Products*
+* new registred model names (kenda-1)
+* new supported surface types (snow level)
+* consolidate BLK_TABLE output format
+
+*Operators*
+* new global operator "in_merge_field"
+  (merge a set of files representing a field defined on distinct spatial patches)
+* new vertical operators supporting multi-layers snow model with variable number of layers
+  ("integ_snow", "pickup,surface")
+* introduce support of GRIB packing information
+  (in grins output, add option to keep original packing rate, add field specific default)
+* consolidate interpolation from ICON to regular grid
+  (field with undefined values, target grid not included in source grid)
+* consolidate HPBL operator
+
+*Tools*
+* new --packing option to grins and fxconvert
+* new fx_split_merge tool
+  (merge spatial patches, split in time)
+* consolidation and extension of fx_upscaling tool
+
+*Diagnostic*
+* add absolute timing in fieldextra standard output
+
+*Others*
+* update support libraries
+  (iconTools to 2.4.12, ecCodes to 2.19.0 ... )
+* code clean-up and code consolidation
+  (repeat mode, support of multiple models in the same task ... )
+* correction of bugs
+  (repeat mode, NetCDF import, BLK_TABLE import, interpolation from ICON to regular grid,
+   units of probability fields in output ... )
 

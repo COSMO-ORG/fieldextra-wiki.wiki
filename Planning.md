@@ -1,9 +1,8 @@
 ### Fieldextra planning, with priorities and assigned tasks
 
 #### Release planning
-* **v13.3.0** : September 30, 2020
-* **v13.4.0** : December 31, 2020
-* **v13.5.0** : April 30, 2021
+* **v13.4.0** : January 31, 2021
+* **v14.0.0** : May 31, 2021
 
 #### Code development
 * [Bug corrections](#bug)
@@ -56,14 +55,10 @@
        > in case the input records are sorted in decreasing date, the current 
          implementation is very inefficient: records are internally re-shuffled
          for each new contributing time plan (this is the case for some IFS files)
-     + [1w] Avoid using strings as much as possible (tag component of ty_fld_id ...)
      + [1w] Optimize fxtr_control
        > use on-line cache of processed namelist
        > review algorithms
        > code profiling to detect possible optimizations
-     + [1-2w;with CSCS support] Evaluation of ScaleMP software, to use multiple
-       nodes as a single virtual shared memory system
-       > more threads (but how is the scaling?)
      + [with CSCS support] I/O optimization
        In memory communication, avoid unnecessary encoding / decoding cycle
        > Some possibilities :
@@ -139,7 +134,6 @@
        > Keep track of memory usage for all repositories used in fxtr_storage
      + [2d] GRIB 2 implementation
        > systematically use grib_is_missing() and grib_set_missing()
-     + [2d] Clean-up copen_c.c, add compatibility with Mac OS X (statfs --> statvfs ?)
      + [2d] Split fxtr_operator_generic (e.g. level reduction or not, cache or not)
      + [2d] Replace call to external C procedures with BIND (see mail Oli on 22.09.14)
      + [3d] Consolidate access to INCORE
@@ -217,8 +211,6 @@
        > add latest rttov library release
      + [jmb;2d] [issue #130]
        Update algorithms to compute HPBL and BRN (according to COSMO)
-     + [jmb;2d]
-       Improve multi-models support (default_model_name ...)
 
 ###### Priority medium
 
@@ -264,7 +256,7 @@
 
 ###### Priority high
 
-     + [4-8w] Full support of unstructured ICON grid
+     + [-> 14.0.0] [4-8w] Full support of unstructured ICON grid
        > adapt interface (e.g. imin, jmin)
        > remove any implicit assumption on regular grid
        > add support for vector fields (VN interpolation â~@¦)
@@ -396,11 +388,11 @@
 
 ###### Priority high
 
-     + [-> 13.3.0] [jmb/bap;2w] [issue #149]
+     + [-> 13.4.0] [jmb/bap;2w] [issue #149]
        Continuous adaptation of operational environment
-     + [-> 13.3.0] [1w;with support of CSCS/DWD] [issue #48]
+     + [-> 13.4.0] [1w;with support of CSCS/DWD] [issue #48]
        Additional compiler for regression suite (ifort, PGI ...)
-     + [-> 13.3.0] [jmb/bap;4w] [issue #10]
+     + [-> 13.4.0] [jmb/bap;4w] [issue #10]
        Consolidate regression suite
        > Add tests of fx tools
        > Only compare min, max, mean, std, #missing
@@ -412,7 +404,7 @@
        > Reduce size of tests when meaningfull (but keep some large tests)
        > Integrate in new distributed environment (use Jenkins?)
        > Use / merge with COSMO model regression suite (?)
-     + [-> 13.3.0] [jmb/APND;1w] [issue #159]
+     + [-> 13.4.0] [jmb/APND;1w] [issue #159]
        > CMake based installation and packaging
 
 ###### Priority medium
@@ -481,7 +473,7 @@
 
 ###### Priority high
 
-     + [-> 13.4.0] [jmb;3d] [issue #12]
+     + [jmb;3d] [issue #12]
        Fieldextra life cycle
        > stakeholders: MeteoSwiss, COSMO (in particular DWD, USAM, ARPAE)
        > evaluate software life cycle in view of future applications  
@@ -489,7 +481,7 @@
        > possible significant developments : code consolidation, full ICON support,
          IO optimisation, MPI parallelism, re-write of memory management...
        > do not forget to remove unused features
-     + [-> 13.4.0] [jmb;3d] [issue #152]
+     + [jmb;3d] [issue #152]
        Fieldextra licensing issues 
 
 ###### Priority medium
