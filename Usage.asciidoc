@@ -8,10 +8,10 @@
 
 .*Arpae-SIMC*
     Applications:   COSMO-LEPS, COSMO-2I-EPS and IFS product generator
-    Platform:       CRAY-XC30 / SUSE 11.3 / gfortran 4.8.2 (ECMWF)
-                    Linux Fedora 20 and 24 (Arpae)
-    Focal point:    Andrea Montani (amontani@arpae.it)
-    Users:          I. Cerenzia, C.Marsigli
+    Platform:       CRAY-XC40/cca-ccb (ECMWF) 
+                    Various HPC clusters with Linux CentOS 7/8 and gfortran/Intel compilers (Arpae, Cineca)
+    Focal point:    Chiara Marsigli (cmarsigli@arpae.it)
+    Users:          D.Cesari, I. Cerenzia, C.Marsigli
 
 .*DWD*
     Applications:   Clear Air Turbulence (Eddy Dissipation Parameter EDP/EDDP),
