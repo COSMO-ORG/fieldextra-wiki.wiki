@@ -39,7 +39,8 @@
 .*IMS*
     Applications:   COSMO & IFS product generator
                     Pre-processing for DA and for verification
-    Platform:       SGI, AMD Opteron 6276 / SUSE 11.3 / gfortran 4.6.1
+    Platform:       SGI, AMD Opteron 6276 / SUSE 11.3 / gfortran 4.6.1 (IMS)
+                    CRAY-XC30 / SUSE 11.3 / gfortran 4.8.2 (ECMWF)
     Focal point:    Pavel Khain (khainp@ims.gov.il)
     Users:          P.Khain, A.Shtivelman
 
@@ -51,7 +52,7 @@
                     COSMO-ART & Pollen post-processing,
                     data extraction for armasuisse (MDRS),
                     radar post-processing
-    Platform:       CRAY CS-Storm / Red Hat Enterprise 7.7 / gfortran 8.3.0
+    Platform:       CRAY CS-Storm / Red Hat Enterprise 7.7 / gfortran 8.3.0 (CSCS)
     Focal point:    Jean-Marie Bettems (jean-marie.bettems@meteoswiss.ch)
     Users:          JM.Bettems (developer), P.Baumann (developer), A.Walser,
                     D.Leuenberger, A.Pauling, M.Buzzi, S.Trefalt
@@ -71,13 +72,12 @@
     Users:          Marco Alemanno
 
 .*RHM*
-    Applications:   COSMO-RU, COSMO-RU-ART and COSMO-RU2-EPS post-processing,
-                    COSMO-RU data assimilation
-    Platform:       Intel cluster (1) / SUSE 11.2 / Intel Fortran 15.0.3
-                    (1) RSC Tornado Cluster Architecture'2011, see
-                    http://www.rscgroup.ru/en/our-projects/203-superkompyuter-rsk-tornado-v-rosgidromet
+    Applications:   COSMO-RU, COSMO-RU-ART, COSMO-RU2-EPS, COSMO-SIB (Novosibirsk) post-processing
+    Platform:       CRAY-XC40/ SUSE 15 sp1 / Intel Fortran 18
+                    (see https://www.top500.org/system/179439/)
     Focal point:    Denis Blinov (denisblinov@ya.ru)
-    Users:          D.Blinov, D.Alferov, E.Astakhova, M.Shatunova, A.Kirsanov, M.Nikitin
+    Users:          D.Blinov, D.Alferov, E.Astakhova, M.Shatunova, A.Kirsanov, M.Nikitin,
+                    P.Bykov, A.Gochakov (Novosibirsk).
 
 **LICENCEES**
 
