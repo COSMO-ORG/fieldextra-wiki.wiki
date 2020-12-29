@@ -270,6 +270,28 @@
 
 ###### Priority medium
 
+     + [1w; request from Daniel] Consolidate support of gridded observations
+       > code clean-up
+         (consistent values of model_name and model_type, namelist, resources ...)
+         (distinct dictionary? if yes, automatic detection of dictionary ... grins)
+       > add support for satellite and radar (meta-information, GRIB1/2)
+       > correct setting in support_grib1:decode_product_origin and transcode_grib1_pds
+         (MSG : NEW: pds(4) = 150 [satellite]
+                     pds(2) = 252, pds(7) = 1 - 8
+                                 OLD: pds(7), PDS(10)                pds(2) = 205
+                                            4  1 SEVIRI 4 IR3.9
+                                            4  2 SEVIRI 5 WV6.2
+                                            4  3 SEVIRI 6 WV7.3
+                                            4  4 SEVIRI 7 IR8.7
+                                            4  5 SEVIRI 8 IR9.7
+                                            4  6 SEVIRI 9 IR10.8
+                                            4  7 SEVIRI 10 IR12.1
+                                            4  8 SEVIRI 11 IR13.4
+                     pds(41) = 1 - 4
+                               1 cloudy brightness temperature
+                               2 clear-sky brightness temperature
+                               3 cloudy radiance
+                               4 clear-sky radiance                     )
      + [1d] Implement numberOfVgridUsed
        (old ivctype; set lowest_full_level and sc_vc_type_* ...)
      + [2d] Add/consolidate support for
@@ -297,27 +319,6 @@
      + [jmb;1w;CORSO-A,DATA4WEB;to be evaluated] [issue #30] 
        Add support for combining location dependent height correction and lateral
        weighted average
-     + [1w; request from Daniel] Consolidate support of gridded observations
-       > add support for satellite and radar (meta-information, GRIB1/2)
-       > correct setting in support_grib1:decode_product_origin and transcode_grib1_pds
-         (MSG : NEW: pds(4) = 150 [satellite]
-                     pds(2) = 252, pds(7) = 1 - 8
-                                 OLD: pds(7), PDS(10)                pds(2) = 205
-                                            4  1 SEVIRI 4 IR3.9
-                                            4  2 SEVIRI 5 WV6.2
-                                            4  3 SEVIRI 6 WV7.3
-                                            4  4 SEVIRI 7 IR8.7
-                                            4  5 SEVIRI 8 IR9.7
-                                            4  6 SEVIRI 9 IR10.8
-                                            4  7 SEVIRI 10 IR12.1
-                                            4  8 SEVIRI 11 IR13.4
-                     pds(41) = 1 - 4
-                               1 cloudy brightness temperature
-                               2 clear-sky brightness temperature
-                               3 cloudy radiance
-                               4 clear-sky radiance                     )
-       > consistent values of model_name and model_type (namelist, resources ...)
-       > distinct dictionary? if yes, automatic detection of dictionary (grins)
      + [2w] Consolidate horizontal re-gridding
        > consolidate user interface
          + same for in_regrid as for out_regrid
