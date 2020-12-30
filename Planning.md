@@ -123,6 +123,13 @@
        > in GRIB 2, only use short names WSHEAR_INT and WSHEAR_DIFF
        > consider using the same kernel in procedures wind_shear() and
          wind_shear_differential()
+     + [2-4w] Common library of services for COSMO software, which is efficient for all
+       COSMO codes (incl. ICON) and which minimizes the number of modules to import
+       for accessing a requested functionality
+       > would replace the currently imported COSMO modules
+       > see README.cosmo_api
+       > see minutes of 18.12.2013 meeting
+       > should be discussed at the COSMO TAG level
      + [jmb;1d] 
        Introduce a second optional argument to the class of hoper sqmax..., taking the
        value 'tiled' or 'shifted' (i.e. one would have hoper='sqmax,r', or 
@@ -183,13 +190,6 @@
          (currently exceptions detected in icon tools generate a program stop)
        > introduce integrated measurement of omp speedup
        > add information on grid point neighbourhood for global grid
-     + [2-4w] Common library of services for COSMO software, which is efficient for all
-       COSMO codes (incl. ICON) and which minimizes the number of modules to import
-       for accessing a requested functionality
-       > would replace the currently imported COSMO modules
-       > see README.cosmo_api
-       > see minutes of 18.12.2013 meeting
-       > should be discussed at the COSMO TAG level
 
 
 ---------
