@@ -20,6 +20,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v13.2.1](#v13.2.1)
 * [v13.2.2](#v13.2.2)
 * [v13.3.0](#v13.3.0)
+* [v13.3.1](#v13.3.1)
 
 
 <a name="v11.0.0"></a>
@@ -828,4 +829,32 @@ _See file admin/HISTORY for a detailed list!_
 * correction of bugs
   (repeat mode, NetCDF import, BLK_TABLE import, interpolation from ICON to regular grid,
    units of probability fields in output ... )
+
+<a name="v13.3.1"></a>
+### v13.3.1, released on 31.12.2020
+
+*Products*
+* new registred model names (cosmo-sib)
+* update ecCodes COSMO definitions
+* GRIB2 support for PDF of chemical constituents (percentile, probability, derived)
+
+*Operators*
+* support user specification and computation of reference atmosphere (COSMO,ICON)
+* computation of SNOW_PERCENT using TOT_SNOW and TOT_PREC
+* computation of CONV_PERCENT using TOT_CON and TOT_PREC
+* key 'significanceOfReferenceTime' can be user specified
+
+*Tools*
+* fx tools use same GRIB compression rate on output as on input
+
+*Diagnostic*
+NA
+
+*Others*
+* new ./tools/build_fieldextra.sh to better automate installation process
+* code consolidation    
+  (just on time mode, incore on demand computation, validation dates estimation)
+* correction of bugs     
+  (ASCCI_TABLE output, GRIB1 special coding for large data sets ...)
+
 
