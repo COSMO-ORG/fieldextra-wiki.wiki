@@ -3,8 +3,8 @@
 #### Release planning
 * **v13.4.0** (installation)     : February 28, 2021
 * **v14.0.0** (icon support)     : August 15, 2021
-* **v14.1.0** (regression suite) : December 31, 2021
-* **v14.2.0** (NetCDF import)    : March 31, 2022
+* **v14.1.0** (regression suite) : January 31, 2022
+* **v14.2.0** (NetCDF import)    : June 30, 2022
 
 #### Code development
 * [Bug corrections](#bug)
