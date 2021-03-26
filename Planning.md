@@ -1,7 +1,6 @@
 ### Fieldextra planning, with priorities and assigned tasks
 
 #### Release planning
-* **v13.4.0** (installation)     : February 28, 2021
 * **v14.0.0** (icon support)     : August 15, 2021
 * **v14.1.0** (regression suite) : January 31, 2022
 * **v14.2.0** (NetCDF import)    : June 30, 2022
@@ -391,23 +390,15 @@
 
 ###### Priority high
 
-     + [-> 13.4.0] [jmb/bap;2w] [issue #149]
-       Continuous adaptation of operational environment
-     + [-> 13.4.0] [1w;with support of CSCS/DWD] [issue #48]
+     + [-> 14.1.0] [1w;with support of CSCS/DWD] [issue #48]
        Additional compiler for regression suite (ifort, PGI ...)
-     + [-> 13.4.0] [jmb/bap;4w] [issue #10]
+     + [-> 14.1.0] [jmb/bap;4w] [issue #10]
        Consolidate regression suite
        > Add tests of fx tools
-       > Only compare min, max, mean, std, #missing
-         (use grins for GRIB 1, GRIB 2, _and_ NetCDF)
        > Large differences for non-significative values should be disgarded
          (in particular values which are almost 0)
-       > Systematic test of all GRIB meta-information
-       > Enforce strict testing of meta-information (no tolerance)
        > Reduce size of tests when meaningfull (but keep some large tests)
-       > Integrate in new distributed environment (use Jenkins?)
-       > Use / merge with COSMO model regression suite (?)
-     + [-> 13.4.0] [jmb/APND;1w] [issue #159]
+     + [-> 14.1.0] [jmb/APND;1w] [issue #159]
        > CMake based installation and packaging
 
 ###### Priority medium
