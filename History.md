@@ -848,7 +848,7 @@ _See file admin/HISTORY for a detailed list!_
 *Tools*
 * fx tools use same GRIB compression rate on output as on input
 
-*Diagnostic*
+*Diagnostic*     
 NA
 
 *Others*
@@ -873,7 +873,7 @@ NA
 *Tools*
 * consolidate and extend upscaling tool
 
-*Diagnostic*
+*Diagnostic*       
 NA
 
 *Others*
