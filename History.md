@@ -21,7 +21,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v13.2.2](#v13.2.2)
 * [v13.3.0](#v13.3.0)
 * [v13.3.1](#v13.3.1)
-* [v13.4.0](#v13.4.0)
+* [v13.4.0](#v13.4.0), [v13.4.1](#v13.4.1)
 
 
 <a name="v11.0.0"></a>
@@ -885,3 +885,10 @@ NA
            (process multiple time stamps in parallel)
 * correction of bugs
            (parallel import, model name identity, upscaling)
+
+<a name="v13.4.1"></a>
+### v13.4.1, released on 01.11.2021
+
+*Others*
+* correction of bugs
+            (incomaptible key "masterTablesVersion" in auxiliary_metainfo)
