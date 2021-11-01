@@ -891,4 +891,4 @@ NA
 
 *Others*
 * correction of bugs
-            (incomaptible key "masterTablesVersion" in auxiliary_metainfo)
+            (incompatible key "masterTablesVersion" in auxiliary_metainfo)
