@@ -21,7 +21,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v13.2.2](#v13.2.2)
 * [v13.3.0](#v13.3.0)
 * [v13.3.1](#v13.3.1)
-* [v13.4.0](#v13.4.0), [v13.4.1](#v13.4.1)
+* [v13.4.0](#v13.4.0), [v13.4.1](#v13.4.1), [v13.4.2](#v13.4.2)
 
 
 <a name="v11.0.0"></a>
@@ -892,3 +892,9 @@ NA
 *Others*
 * correction of bugs
             (incompatible key "masterTablesVersion" in auxiliary_metainfo)
+
+<a name="v13.4.2"></a>
+### v13.4.2, released on 26.11.2021
+
+*Others*
+* support pollen parameters for hazel and emission tuning
