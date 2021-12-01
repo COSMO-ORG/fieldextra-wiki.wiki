@@ -19,8 +19,8 @@ _See file admin/HISTORY for a detailed list!_
 * [v13.2.0](#v13.2.0)
 * [v13.2.1](#v13.2.1)
 * [v13.2.2](#v13.2.2)
-* [v13.3.0](#v13.3.0)
-* [v13.3.1](#v13.3.1)
+* [v13.3.0](#v13.3.0), [v13.3.1](#v13.3.1)
+* [v13.4.0](#v13.4.0), [v13.4.1](#v13.4.1), [v13.4.2](#v13.4.2)
 
 
 <a name="v11.0.0"></a>
@@ -856,5 +856,44 @@ NA
   (just on time mode, incore on demand computation, validation dates estimation)
 * correction of bugs     
   (ASCCI_TABLE output, GRIB1 special coding for large data sets ...)
+
+<a name="v13.4.0"></a>
+### v13.4.0, released on 31.03.2021
+
+*Products*
+* add support for icon-1e & icon-2e (MeteoSwiss)
+* extend support for cosmo-it-eps (ITAF)
+         
+*Operators*
+* new poper="ignore_matching,tag" (restrict the set of active fields)
+* new voper="upscale_grad_mean" (upscaled vertical gradient) 
+         
+*Tools*
+* consolidate and extend upscaling tool
+           
+*Diagnostic*
+NA
+         
+*Others*
+* support fully automated installation
+* consolidate and extend regression suite checking algorithms
+* automate operational regression suite at MeteoSwiss
+* implement continuous installation and deployment (CI/CD) at MeteoSwiss
+* extend support of parallel import 
+  (process multiple time stamps in parallel)
+* correction of bugs
+  (parallel import, model name identity, upscaling)
+
+<a name="v13.4.1"></a>
+### v13.4.1, released on 01.11.2021
+             
+*Others*
+* correction of incompatible key "masterTablesVersion" in auxiliary_metainfo
+
+<a name="v13.4.2"></a>
+### v13.4.2, released on 26.11.2021
+
+*Others*
+* support pollen parameters for hazel and emission tuning
 
 
