@@ -847,7 +847,7 @@ _See file admin/HISTORY for a detailed list!_
 *Tools*
 * fx tools use same GRIB compression rate on output as on input
 
-*Diagnostic*
+*Diagnostic*     
 NA
 
 *Others*
@@ -897,3 +897,42 @@ NA
 * support pollen parameters for hazel and emission tuning
 
 
+<a name="v13.4.0"></a>
+### v13.4.0, released on 31.03.2021
+
+*Products*
+* add support for icon-1e & icon-2e (MeteoSwiss)
+* extend support for cosmo-it-eps (ITAF)
+
+*Operators*
+* new poper="ignore_matching,tag" (restrict the set of active fields)
+* new voper="upscale_grad_mean" (upscaled vertical gradient)
+
+*Tools*
+* consolidate and extend upscaling tool
+
+*Diagnostic*       
+NA
+
+*Others*
+* support fully automated installation
+* consolidate and extend regression suite checking algorithms
+* automate operational regression suite at MeteoSwiss
+* implement continuous installation and deployment (CI/CD) at MeteoSwiss
+* extend support of parallel import
+           (process multiple time stamps in parallel)
+* correction of bugs
+           (parallel import, model name identity, upscaling)
+
+<a name="v13.4.1"></a>
+### v13.4.1, released on 01.11.2021
+
+*Others*
+* correction of bugs
+            (incompatible key "masterTablesVersion" in auxiliary_metainfo)
+
+<a name="v13.4.2"></a>
+### v13.4.2, released on 26.11.2021
+
+*Others*
+* support pollen parameters for hazel and emission tuning
