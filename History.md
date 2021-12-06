@@ -20,7 +20,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v13.2.1](#v13.2.1)
 * [v13.2.2](#v13.2.2)
 * [v13.3.0](#v13.3.0), [v13.3.1](#v13.3.1)
-* [v13.4.0](#v13.4.0), [v13.4.1](#v13.4.1), [v13.4.2](#v13.4.2)
+* [v13.4.0](#v13.4.0), [v13.4.1](#v13.4.1), [v13.4.2](#v13.4.2), [v13.4.3](#v13.4.3)
 
 
 <a name="v11.0.0"></a>
@@ -895,3 +895,9 @@ NA
 
 *Others*
 * support pollen parameters for hazel and emission tuning
+
+<a name="v13.4.3"></a>
+### v13.4.3, released on 06.12.2021
+
+*Others*
+* correct/update definitions of SNOWPOLINO parameters
