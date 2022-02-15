@@ -20,7 +20,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v13.2.1](#v13.2.1)
 * [v13.2.2](#v13.2.2)
 * [v13.3.0](#v13.3.0), [v13.3.1](#v13.3.1)
-* [v13.4.0](#v13.4.0), [v13.4.1](#v13.4.1), [v13.4.2](#v13.4.2)
+* [v13.4.0](#v13.4.0), [v13.4.1](#v13.4.1), [v13.4.2](#v13.4.2), [v13.4.3](#v13.4.3)
 * [v14.0.0](#v14.0.0)
 
 
@@ -897,6 +897,12 @@ NA
 *Others*
 * support pollen parameters for hazel and emission tuning
 
+<a name="v13.4.3"></a>
+### v13.4.3, released on 06.12.2021
+
+*Others*
+* correct/update definitions of SNOWPOLINO parameters
+
 <a name="v14.0.0"></a>
 ### v14.0.0, released on 16.02.2022
 
@@ -937,5 +943,4 @@ NA
 * bug corrections (OMP race condition, memory leak)
 * numerous code clean-up and consolidations
 * consolidate and extend regression scripts for tst_opr
-
 
