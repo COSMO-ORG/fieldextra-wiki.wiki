@@ -1,9 +1,8 @@
 ### Fieldextra planning, with priorities and assigned tasks
 
 #### Release planning
-* **v14.0.0** (icon support)     : August 15, 2021
-* **v14.1.0** (regression suite) : January 31, 2022
-* **v14.2.0** (NetCDF import)    : June 30, 2022
+* **v14.1.0** (further work for ICON grid, bug corrections, code consolidation) : June 30, 2022
+* **v14.2.0** (consolidated regression suite and installation process)          : September 30, 2022
 
 #### Code development
 * [Bug corrections](#bug)
@@ -124,13 +123,6 @@
        > in GRIB 2, only use short names WSHEAR_INT and WSHEAR_DIFF
        > consider using the same kernel in procedures wind_shear() and
          wind_shear_differential()
-     + [2-4w] Common library of services for COSMO software, which is efficient for all
-       COSMO codes (incl. ICON) and which minimizes the number of modules to import
-       for accessing a requested functionality
-       > would replace the currently imported COSMO modules
-       > see README.cosmo_api
-       > see minutes of 18.12.2013 meeting
-       > should be discussed at the COSMO TAG level
      + [jmb;1d] 
        Introduce a second optional argument to the class of hoper sqmax..., taking the
        value 'tiled' or 'shifted' (i.e. one would have hoper='sqmax,r', or 
@@ -185,7 +177,7 @@
        > decoding of model type and model name in support_grib1 similar to
          support_grib2 (table based, use common table where possible)
        > externalize look-up table for model name
-     + [2w; support by F. Prill required] Consolidate ICON support
+     + [2w] Consolidate ICON support
        > integrate memory reservation and monitoring
        > introduce graceful exception handling in icon tools
          (currently exceptions detected in icon tools generate a program stop)
@@ -226,7 +218,6 @@
        > just on time for some ASCII_TABLE layout (?)
      + [jmb] 
        Improve handling of NetCDF dimensions
-       > keep original dimension names when possible
        > add possibility for user defined dimension names
      + [jmb] 
        Add minimal support for unregistred field names
@@ -257,11 +248,6 @@
 
 ###### Priority high
 
-     + [-> 14.0.0] [4-8w] Full support of unstructured ICON grid
-       > adapt interface (e.g. imin, jmin)
-       > remove any implicit assumption on regular grid
-       > add support for vector fields (VN interpolation â~@¦)
-       > add support for more fieldextra operators
      + [1d;bap;request from Christoph Spirig] Support ECMWF monthly and seasonal
        forecasts
        > new bi-linear interpolation algorithm for location_to_gridpoint, taking
@@ -434,8 +420,6 @@
          (modify fxtr to print short name and level as 2 first values when this
           option is used, in wrapper script pipe fxtr output to sort
           -k1,1 -k2.1nb,2.5nb ... or something similar)
-     + Adapt all tools to support ICON on native grid
-       (problem: automatic access to NetCDF file describing the icosahedral grid)
 
 ###### Priority low
 

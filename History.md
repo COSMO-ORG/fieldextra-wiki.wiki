@@ -21,6 +21,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v13.2.2](#v13.2.2)
 * [v13.3.0](#v13.3.0), [v13.3.1](#v13.3.1)
 * [v13.4.0](#v13.4.0), [v13.4.1](#v13.4.1), [v13.4.2](#v13.4.2)
+* [v14.0.0](#v14.0.0)
 
 
 <a name="v11.0.0"></a>
@@ -895,3 +896,46 @@ NA
 
 *Others*
 * support pollen parameters for hazel and emission tuning
+
+<a name="v14.0.0"></a>
+### v14.0.0, released on 16.02.2022
+
+*Products*
+* support originating center "Israel (NMC)"
+* support for models "icon-gl", "icon-eu", "icon-d2", "icon-dwdlam", and "icon-ile"
+* support for surface type 'echo_top[dBZ]'
+* support for fields FR_LUC & HORIZON
+* NetCDF import: improved support of EXTPAR output
+* NetCDF import: add support of trailing 'Z' to specify UTC in time attribute
+* NetCDF export: on demand generation of cells bounds
+* NetCDF export: add z-dimension attributes "number_of_levels", "uid" and "uuid"
+* NetCDF export: add dimensions "azimuth" and "lu_class"
+* NetCDF import & export: support attribute "generating_process_id"
+* extend support of ICON grid: GRIB2, NetCDF and BLK_TABLE import & export
+* extend support of ICON grid: N_TUPLE and ASCII_TABLE export
+* extend support of ICON grid: support multiple subgrids in same output (GRIB2 & NETCDF)
+* extend support of ICON grid: incore production of CLAT, CLON, VLAT, VLON, ELAT, and ELON
+* extend support of ICON grid: support locations (defined through geog. coordinates)
+* extend support of ICON grid: support smoothing by convolution with local function
+* extend support of ICON grid: transparent access to icontools interpolation methods
+
+*Operators*
+* new Soil Moisture Index operator
+
+*Tools*
+* compatibility with ICON grid
+* automatic detection of ICON grid by standard installation
+* grins : new --idx (value in 1D array)
+* grins : new --hgrid
+* fxclone : new options --uuid_of_hgrid and --uuid_of_vgrid
+* fxconvert : produce ICON grid coordinates bounds in NetCDF (--> plotting)
+
+*Diagnostic*
+NA
+
+*Others*
+* bug corrections (OMP race condition, memory leak)
+* numerous code clean-up and consolidations
+* consolidate and extend regression scripts for tst_opr
+
+
