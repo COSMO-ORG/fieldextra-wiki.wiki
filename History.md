@@ -904,7 +904,7 @@ NA
 * correct/update definitions of SNOWPOLINO parameters
 
 <a name="v14.0.0"></a>
-### v14.0.0, released on 16.02.2022
+### v14.0.0, released on 17.02.2022
 
 *Products*
 * support originating center "Israel (NMC)"
