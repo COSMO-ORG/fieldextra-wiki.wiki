@@ -935,6 +935,7 @@ NA
 * grins : new --hgrid
 * fxclone : new options --uuid_of_hgrid and --uuid_of_vgrid
 * fxconvert : produce ICON grid coordinates bounds in NetCDF (--> plotting)
+* fx_upscaling : extend support for pollen fields
 
 *Diagnostic*
 NA
