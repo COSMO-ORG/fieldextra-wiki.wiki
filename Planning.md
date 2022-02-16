@@ -43,14 +43,15 @@
 
 ###### Priority high
 
+     + [4w] Introduce MPI based parallelism (maybe at product level first)
+     + I/O optimization
+       In memory communication, avoid unnecessary encoding / decoding cycle
+       > Some possibilities :
+         - In-memory communication using a NetCDF framework available at CSCS
+         - In-memory communication with ADIOS API (support: Jean Favre)
+
 ###### Priority medium
 
-     + Memory management optimization
-       > an estimated 20-30% of total time of COSMO-1E production is for memory access
-         (see https://github.com/COSMO-ORG/fieldextra/issues/235)
-       > in prepare_data() replace ty_out_store:values(n_gp,n_fd,n_vd) with something like
-         field(n_fd)%values(n_gp,n_vd) and perform on-demand copies independently for each 
-         field
      + [3d] Move sorting along time dimension from store_field() to generate_output()
        > in case the input records are sorted in decreasing date, the current 
          implementation is very inefficient: records are internally re-shuffled
@@ -59,27 +60,20 @@
        > use on-line cache of processed namelist
        > review algorithms
        > code profiling to detect possible optimizations
-     + [with CSCS support] I/O optimization
-       In memory communication, avoid unnecessary encoding / decoding cycle
-       > Some possibilities :
-         - In-memory communication using a NetCDF framework available at CSCS
-           (require to implement NetCDF input, which would be a side benefit)
-         - In-memory communication with ADIOS API (support: Jean Favre)
-         - In-memory communication with OASIS coupler
-
-###### Priority low
-
      + Extend just on time mode
        > Just on time also when time operator is used (at least a sub-category)
        > Memory footprint optimization
        > Load balance optimization
        (note that load balance and memory footprint optimization can also be
         achieved by using temporary files for temporal reduction)
-     + [2-4w] Introduce MPI based parallelism (maybe at product level first)
-     + Full code review, update/rewrite memory management
+
+###### Priority low
+
+     + Memory management optimization
        > to support very large problems (>2.E7 hgrid size, >100 members)
-       > to better use processor cache and to reduce memory stress 
-       > to make the code GPU capable
+       > an estimated 20-30% of total time of COSMO-1E production is for memory access
+         (see https://github.com/COSMO-ORG/fieldextra/issues/235)
+       > analyze code, find bottleneck, find solutions
        > review stack usage, avoid silent stacksize overflow
          (could lead to invisible corrupted data)
      + Evaluate use of accelerator (GPU)
@@ -132,8 +126,6 @@
        > Add global memory monitoring of non instrumented libraries
          (currently icontool, rttov)
        > Keep track of memory usage for all repositories used in fxtr_storage
-     + [2d] GRIB 2 implementation
-       > systematically use grib_is_missing() and grib_set_missing()
      + [2d] Split fxtr_operator_generic (e.g. level reduction or not, cache or not)
      + [2d] Replace call to external C procedures with BIND (see mail Oli on 22.09.14)
      + [3d] Consolidate access to INCORE
@@ -158,7 +150,6 @@
 
      + [2d] Unified interface to decide when two fields represent the same quantity
        (used in field_compare, get_ic_field, get_fields, ...)
-     + [3d] Re-structure read_location_additional()
      + [3d] Clean-up support_misc
        > Replace parse_operator_definition(), parse_transformation() and
          parse_prototype() with a generic procedure, replace corresponding
@@ -177,12 +168,11 @@
        > decoding of model type and model name in support_grib1 similar to
          support_grib2 (table based, use common table where possible)
        > externalize look-up table for model name
-     + [2w] Consolidate ICON support
+     + [2w] Consolidate ICON tools 
        > integrate memory reservation and monitoring
        > introduce graceful exception handling in icon tools
          (currently exceptions detected in icon tools generate a program stop)
        > introduce integrated measurement of omp speedup
-       > add information on grid point neighbourhood for global grid
 
 
 ---------
@@ -212,10 +202,6 @@
        > global & data header
        > efficiency
        > code clean-up
-     + [jmb,Tanja] 
-       Review and consolidate ASCII output format
-       > consider GeoTIFF (fortran library available by Davide Cesari)
-       > just on time for some ASCII_TABLE layout (?)
      + [jmb] 
        Improve handling of NetCDF dimensions
        > add possibility for user defined dimension names
@@ -227,7 +213,6 @@
      + [1d] Check that all meta-information of a multi-levels field are
        consistent (e.g. units, origin ...); otherwise, vertical operators may
        lead to unpredictable meta-information values
-     + [1d] Systematic check of staggering information in all operators
      + [1w] Systematically check and track fields units
      + [2d] Review gradient(), calc_sqrt(), and metric_coefs(); remove some restrictions
      + Use analytical formula to compute hydrostatique inter-/extrapolation
@@ -286,7 +271,6 @@
        > coding of EPS perturbation (GRIB2)
        > coding of generic EPS quantiles difference (GRIB2)
        > coding of EPS probabilities with respect to reference distribution (GRIB2)
-       > multi-layers snow model (fxtr, GRIB1/2, NC)
        > coding of kilometric grids (GRIB2 - Need of WMO extension?)
      + [2d] Extend logical mask syntax (implemented in 'build_condition_mask')
        > DEFINED for fields /= rundef (e.g. DEFINED(TOT_PREC))
@@ -303,9 +287,6 @@
        > support for arbitrary list of points (list of locations)
        > implementation: Fortran unformatted files, each field & validation date
          coded using an extended ty_gb_field type
-     + [jmb;1w;CORSO-A,DATA4WEB;to be evaluated] [issue #30] 
-       Add support for combining location dependent height correction and lateral
-       weighted average
      + [2w] Consolidate horizontal re-gridding
        > consolidate user interface
          + same for in_regrid as for out_regrid
@@ -317,12 +298,9 @@
          fine to coarse grid)
        > consolidate 'dominant' by using exactly the number of classes present in the
          source data set for building the histogram
-       > introduce spline based interpolation (from coarse to fine)
 
 ###### Priority low
 
-     + [2d] Add/consolidate support for
-       > generalized height coordinates UUID (GRIB1) (?)
      + [1w] Support time granularity up to 1 second
        > currently one minute is the smallest granularity
        > useful for model output expressed in time steps
@@ -337,12 +315,9 @@
      + [-> PERM] Improve clarity of diagnostic
      + [<1d] Check that iteration keywords are properly ordered in namelist
        (copy&paste easily leads to mixing iteration keywords) 
-     + [2d] Evaluate merging cosmo & icon dictionaries
      + [3d] Consolidate and simplify usage of INCORE
        > check & improve diagnostics 
          (e.g. multi-time levels usage)
-       > remove 'compare_with' and 'merge_with' operators (?)
-         (can be replaced with poper=..., with less limitations than INCORE usage)
        > make computation of derived fields more intuitive (led)
        > propagate tags defined in INCORE
        > on-demand computation of derived field use the information of 'use_tag'
@@ -384,8 +359,6 @@
        > Large differences for non-significative values should be disgarded
          (in particular values which are almost 0)
        > Reduce size of tests when meaningfull (but keep some large tests)
-     + [-> 14.1.0] [jmb/APND;1w] [issue #159]
-       > CMake based installation and packaging
 
 ###### Priority medium
 
@@ -415,7 +388,6 @@
        to archived model data (see mail Andreas Pauling)
      + [2d] Improve grins
        > standard output: extend level information, format
-       > evaluate current options, ask users for feedback
        > add option to produce a sorted TOC, using short name and level as keys
          (modify fxtr to print short name and level as 2 first values when this
           option is used, in wrapper script pipe fxtr output to sort
@@ -456,8 +428,6 @@
        > stakeholders: MeteoSwiss, COSMO (in particular DWD, USAM, ARPAE)
        > evaluate software life cycle in view of future applications  
          (e.g. horizontal grid with O(10^7) points, new hardware architectures)
-       > possible significant developments : code consolidation, full ICON support,
-         IO optimisation, MPI parallelism, re-write of memory management...
        > do not forget to remove unused features
      + [jmb;3d] [issue #152]
        Fieldextra licensing issues 
