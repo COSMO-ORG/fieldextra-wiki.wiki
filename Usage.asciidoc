@@ -14,7 +14,7 @@
     Users:          D.Cesari, I. Cerenzia, C.Marsigli
 
 .*DWD*
-    Applications:   Clear Air Turbulence (Eddy Dissipation Parameter EDP/EDDP),
+    Applications:   Aircraft turbulence (Eddy Dissipation Parameter EDP/EDDP),
                     Wind/T/QNH and FABEC for German Flight Control,
                     ICON-D2-EPS, ICON-EPS, ICON subdomain on regular grid,
                     ICON-EPS for TIGGE, verification
