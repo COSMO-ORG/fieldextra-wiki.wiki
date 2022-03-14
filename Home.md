@@ -1,6 +1,6 @@
 **Publicaly available fieldextra documentation**
 
-* [Fieldextra overview (PDF download)][overview]
+* [Fieldextra overview](https://github.com/COSMO-ORG/fieldextra-wiki/wiki/0_Overview.pdf)
 * [Fieldextra first contact (PDF download)][first_contact]
 * [Fieldextra history (summary)][history]
 * [Fieldextra planning][planning]
