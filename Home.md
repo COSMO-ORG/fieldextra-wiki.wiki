@@ -20,7 +20,7 @@
 
 Before starting fieldextra it is necessary to relax system limits imposed on size of
 stack, and to correctly set the OpenMP environment. In addition, fieldextra has been 
-compiled with dynamic libraries, and the correct programming environment has to be loaded::
+compiled with dynamic libraries, and the correct programming environment has to be loaded:
 
         ulimit -s unlimited              # unlimit stack size
         export OMP_STACKSIZE=500M        # increase OpenMP stack size
