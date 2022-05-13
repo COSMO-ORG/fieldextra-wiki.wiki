@@ -1,4 +1,4 @@
-**Publicaly available fieldextra documentation**
+## Publicaly available fieldextra documentation
 
 * [Fieldextra overview (PDF download)][overview]
 * [Fieldextra first contact (PDF download)][first_contact]
@@ -16,6 +16,13 @@
 [icon_tools]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/2_icontools.pd
 
 
-**Use of fieldextra on aa platform (ECMWF)**
+## Use of fieldextra on aa platform (ECMWF)
 
-__comin soon__
+Before starting fieldextra it is necessary to relax system limits imposed on size of
+stack, and to correctly set the OpenMP environment. In addition, fieldextra has been 
+compiled with dynamic libraries, and the correct programming environment has to be loaded::
+
+        ulimit -s unlimited              # unlimit stack size
+        export OMP_STACKSIZE=500M        # increase OpenMP stack size
+        module purge                     # load programming environment
+        module load prgenv/gnu
