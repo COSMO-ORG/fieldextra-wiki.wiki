@@ -1,22 +1,21 @@
-## Publicaly available fieldextra documentation
+## Fieldextra documentation (more is available in software package)
 
 * [Fieldextra overview (PDF download)][overview]
 * [Fieldextra first contact (PDF download)][first_contact]
+* [Icon tools documentation (PDF download)][icon_tools]
 * [Fieldextra history (summary)][history]
 * [Fieldextra planning][planning]
-* [Fieldextra usage and contact persons within COSMO][usage]
-* [Icon tools (PDF download)][icon_tools]
-
+* [Fieldextra usage and contact persons][usage]
 
 [overview]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/0_Overview.pdf
 [first_contact]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/1_FirstContact.pdf
+[icon_tools]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/2_icontools.pd
 [history]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/History
 [planning]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/Planning
 [usage]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/Usage
-[icon_tools]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/2_icontools.pd
 
 
-## Use of fieldextra on aa platform (ECMWF)
+## Use of fieldextra on new ECMWF platform (aa)
 
 Before starting fieldextra it is necessary to relax system limits imposed on size of
 stack, and to correctly set the OpenMP environment. In addition, fieldextra has been 
