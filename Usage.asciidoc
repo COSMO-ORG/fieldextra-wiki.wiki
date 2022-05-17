@@ -22,7 +22,7 @@
     Focal point:    Hermann Asensio (Hermann.Asensio@dwd.de)
     Users:          H.Asensio, A.Barleben (developer), Johannes Schick,
                     C.Endler, M. Denhard, C. Marsigli,
-                    V.Stauch, F.Fundel, 
+                    V.Fundel, F.Fundel, 
 
 .*HNMS*
     Applications:   None, currently evaluating possible use
