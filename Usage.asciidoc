@@ -82,5 +82,11 @@
 **LICENCEES**
 
 .*Uzhydromet (Republic of Uzbekistan)*
-    Focal point:    RHM
+    Focal point:    Dr. Inna Rozinkina, RHM (rozin2004@mail.ru)
+    Valid from:     20.07.2020 
     Remarks:        World Bank project
+
+.*Goethe University Frankfurt*
+    Focal point:    Prof. Juerg Schmidli (schmidli@iau.uni-frankfurt.de)
+    Valid from:     01.03.2022
+    Remarks:        R&D contract
