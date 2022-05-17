@@ -79,7 +79,7 @@
     Users:          D.Blinov, D.Alferov, E.Astakhova, M.Shatunova, A.Kirsanov, M.Nikitin,
                     P.Bykov, A.Gochakov (Novosibirsk).
 
-**LICENCEES**
+**LICENCES**
 
 .*Uzhydromet (Republic of Uzbekistan)*
     Focal point:    Dr. Inna Rozinkina, RHM (rozin2004@mail.ru)
