@@ -59,10 +59,10 @@
 
 .*NMA*
     Applications:   COSMO pre-proc: re-grid radar composite to rotated lat/lon grid
-                    COSMO post-proc: interpolate COSMO-7 output on geog. lat/lon grid
-    Platform:       ??? / Scientific Linux 2.6.32-279.5.1.el6.x86_64 / gfortran 4.4.6
+                    COSMO post-proc: interpolate COSMO-7 and COSMO-2.8 output on geog. lat/lon grid
+    Platform:       Lenovo Linux Cluster / CENTOS 7 / gfortran 6.5.0
     Focal point:    Bogdan Maco (bogdan.maco@meteoromania.ro)
-    Users:          R.Dumitrache
+    Users:          R.Dumitrache, B. Maco, A. Iriza-Burca, T. Balacescu, R. Dragomir
 
 .*REMET*
     Applications:   COSMO-ME EPS, COSMO-IT EPS
