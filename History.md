@@ -961,6 +961,7 @@ NA
 * extend support of ICON grid: support grid defining a subset of a parent grid
 * extend support of ICON grid: support hoper 'fill_undef'
 * ASCII_TABLE export: new out_type_legend='standard&extra'
+* XLS_TABLE export: support ICON on native grid
 
 *Operators*
 * new "in_mask" operator to mask all collected fields following provided template
