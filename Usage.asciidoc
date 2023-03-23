@@ -101,8 +101,8 @@
 
 .*DKRZ*
     COSMO partner:  DWD
-    Focal point:    NA
-    Valid from:     NOT YET SIGNED
+    Focal point:    Michael Borsche (michael.borsche@dwd.de)
+    Valid from:     13.02.2023
     Remarks:        R&D contract
 
 
