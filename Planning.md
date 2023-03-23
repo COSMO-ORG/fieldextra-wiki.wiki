@@ -2,7 +2,7 @@
 
 #### Next release
 * **v14.2.0** 
-  June 2023
+  June 2023 :
   Tile support, consolidate fx_transform, consolidate NetCDF export,
   consolidate regression suite, consolidate fx tools 
 
