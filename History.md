@@ -22,6 +22,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v13.3.0](#v13.3.0), [v13.3.1](#v13.3.1)
 * [v13.4.0](#v13.4.0), [v13.4.1](#v13.4.1), [v13.4.2](#v13.4.2), [v13.4.3](#v13.4.3)
 * [v14.0.0](#v14.0.0)
+* [v14.1.0](#v14.1.0)
 
 
 <a name="v11.0.0"></a>
@@ -944,4 +945,54 @@ NA
 * bug corrections (OMP race condition, memory leak)
 * numerous code clean-up and consolidations
 * consolidate and extend regression scripts for tst_opr
+
+<a name="v14.1.0"></a>
+### v14.1.0, released on 31.03.2022
+
+*Products*
+* support for models "icon-ch1-eps", "icon-ch2-eps"
+* NetCDF import: vertical coordinate coefficients can be imported
+* NetCDF export: new out_type_ncaspect="icon"
+* NetCDF export: name of dimensions can be set by users
+* NetCDF export: vertical coordinate coefficients can be exported
+* extend support of ICON grid: enable all vector interpolations
+* extend support of ICON grid: enable bilinear interpolation from regular to unstructured
+* extend support of ICON grid: enable masking of field using a template field
+* extend support of ICON grid: support grid defining a subset of a parent grid
+* extend support of ICON grid: support hoper 'fill_undef'
+* ASCII_TABLE export: new out_type_legend='standard&extra'
+
+*Operators*
+* new "in_mask" operator to mask all collected fields following provided template
+* new poper 'geog2n'
+* new operator to compute W from OMEGA
+* extend poper 'max' and 'min' to support N arguments
+* support "tag=NAN" and "tag!NAN" in definition of logical mask
+
+*Runtime*
+* mx_wait_time refers now to wall clock time, even for parallel tasks
+
+*Tools*
+* automatic import/export of vertical coord. coeff. (NetCDF)
+* automatic selection of grid description file (ICON data)
+* gdesc : new tool, returns path of grid description file (ICON data)
+* grins : new options --scan_mode, --vgrid_type, --lclass, --lvalue
+* grins : new options --prod_stat, --data_type, --gproc_type, --bkgrd_proc
+* grins : new options --expand
+* fx_transform (previously fx_upscaling) : consolidate and extend tool
+* fx_transform: template for : cosmo > cosmo upscaling,
+* fx_transform: template for : icon > icon upscaling
+* fx_transform: template for : ifs > icon downscaling
+
+*Diagnostic*
+* directory where diagnostic files are collected can be user specified
+
+*Others*
+* bug corrections (NetCDF import, interpolation with ICON tools, ...)
+* numerous code clean-up and consolidations
+* ecCodes update to 2.25.0
+* add jpeg library to package
+* regression suite : support more slurm options,support parallel execution
+* regression suite : make it resilient against changes of compilers and platforms
+
 

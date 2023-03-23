@@ -1,10 +1,12 @@
-### Fieldextra planning, with priorities and assigned tasks
+### Fieldextra planning (list of possible developments, see also GitHub issues)
 
-#### Release planning
-* **v14.1.0** (further work for ICON grid, bug corrections, code consolidation) : June 30, 2022
-* **v14.2.0** (consolidated regression suite and installation process)          : September 30, 2022
+#### Next release
+* **v14.2.0** 
+  June 2023
+  Tile support, consolidate fx_transform, consolidate NetCDF export,
+  consolidate regression suite, consolidate fx tools 
 
-#### Code development
+#### Possible code development
 * [Bug corrections](#bug)
 * [Code optimization](#code_optimization)
 * [Code consolidation](#code_consolidation)
@@ -22,7 +24,7 @@
 
 ###### Priority high
 
-###### Priority medium
+###### Priority low
      + [3d] Consolidate computation of product halo in fxtr_control:set_data_reduction
        > currently the algorithm is not 100% robust, e.g. when neighbourhood 
          probability or use_operator is used
@@ -34,8 +36,6 @@
        this is a problem when interpolating to a (rotated) lat/lon grid with grid pole
        within the original grid
 
-###### Priority low
-
 
 ---------
 ##### Code optimization <a name="code_optimization"></a>
@@ -43,14 +43,7 @@
 
 ###### Priority high
 
-     + [4w] Introduce MPI based parallelism (maybe at product level first)
-     + I/O optimization
-       In memory communication, avoid unnecessary encoding / decoding cycle
-       > Some possibilities :
-         - In-memory communication using a NetCDF framework available at CSCS
-         - In-memory communication with ADIOS API (support: Jean Favre)
-
-###### Priority medium
+###### Priority low
 
      + [3d] Move sorting along time dimension from store_field() to generate_output()
        > in case the input records are sorted in decreasing date, the current 
@@ -66,9 +59,6 @@
        > Load balance optimization
        (note that load balance and memory footprint optimization can also be
         achieved by using temporary files for temporal reduction)
-
-###### Priority low
-
      + Memory management optimization
        > to support very large problems (>2.E7 hgrid size, >100 members)
        > an estimated 20-30% of total time of COSMO-1E production is for memory access
@@ -109,15 +99,15 @@
        > systematically use grib_is_missing() and grib_set_missing() when working
          with GRIB 2 meta-information
 
-###### Priority medium
+###### Priority low
 
-     + [bap;3d] [issue #2]
+     + [3d] [issue #2]
        Consolidated wind shear operators
        > surface boundaries specified as namelist arguments
        > in GRIB 2, only use short names WSHEAR_INT and WSHEAR_DIFF
        > consider using the same kernel in procedures wind_shear() and
          wind_shear_differential()
-     + [jmb;1d] 
+     + [1d] 
        Introduce a second optional argument to the class of hoper sqmax..., taking the
        value 'tiled' or 'shifted' (i.e. one would have hoper='sqmax,r', or 
        hoper='sqmax,r,tiled', or hoper='sqmax,r,shifted')
@@ -145,9 +135,6 @@
      + [2d] Introduce in fxtr_operator_support an operator to compute the scalar product
        of a vector field with the gradient of a scalar field; use it in
        geostrophic_wind() and  geostrophic_vorticity_advection()
-
-###### Priority low
-
      + [2d] Unified interface to decide when two fields represent the same quantity
        (used in field_compare, get_ic_field, get_fields, ...)
      + [3d] Clean-up support_misc
@@ -181,13 +168,18 @@
 
 ###### Priority high
 
-     + [jmb,Tanja] 
+     + [jmb] 
+       Remove BLK_TABLE (obsolete option), DAT_TABLE, FLD_TABLE
+     + [jmb] 
        Consolidate ASCII_TABLE output 
        > improve support of meta-information when mixing PDF products
        > new out_type_undeflabel, to allow 'NaN', '' or other literal
          string to flag undefined values (?)
-     + [jmb] 
-       Remove BLK_TABLE (obsolete option), DAT_TABLE, FLD_TABLE and XLS_TABLE
+     + [jmb,Tanja] 
+       Review and consolidate BLK_TABLE output 
+       > global & data header
+       > efficiency
+       > code clean-up
      + [jmb;1w] [issue #9]
        Consolidate computation of SYNSAT products
        > see modifications in COSMO release 5.3, procedure prepare_rttov_input()
@@ -195,16 +187,8 @@
      + [jmb;2d] [issue #130]
        Update algorithms to compute HPBL and BRN (according to COSMO)
 
-###### Priority medium
+###### Priority low
 
-     + [jmb,Tanja] 
-       Review and consolidate BLK_TABLE output 
-       > global & data header
-       > efficiency
-       > code clean-up
-     + [jmb] 
-       Improve handling of NetCDF dimensions
-       > add possibility for user defined dimension names
      + [jmb] 
        Add minimal support for unregistred field names
        (to support e.g. fxfilter or other simple operations)
@@ -217,12 +201,7 @@
      + [2d] Review gradient(), calc_sqrt(), and metric_coefs(); remove some restrictions
      + Use analytical formula to compute hydrostatique inter-/extrapolation
        (mail U.Blahak 09.2017, implemented in INT2LM)
-
-###### Priority low
-
      + [1d] Check internal coding of gamma angle for rotated lat/lon grids
-     + [2d] Make pressure@p-levels and height@h-levels automatically available when
-       computing a new field; remove ad hoc solution in write_l2e.
      + Evaluate use of COSMO observation operators library
      + Evaluate use of Davide GIS library
 
@@ -232,15 +211,6 @@
 ---------
 
 ###### Priority high
-
-     + [1d;bap;request from Christoph Spirig] Support ECMWF monthly and seasonal
-       forecasts
-       > new bi-linear interpolation algorithm for location_to_gridpoint, taking
-         into account land-sea mask (Christoph Spirig will provide the algorithm)
-     + [3d] add possibility to restrict any operator to some geographical subdomain
-        (e.g. region, frame; with identity operator outside of the subdomain)
-
-###### Priority medium
 
      + [1w; request from Daniel] Consolidate support of gridded observations
        > code clean-up
@@ -264,16 +234,23 @@
                                2 clear-sky brightness temperature
                                3 cloudy radiance
                                4 clear-sky radiance                     )
+
+###### Priority low
+
+     + [3d] Add possibility to restrict any operator to some geographical subdomain
+        (e.g. region, frame; with identity operator outside of the subdomain)
+     + [1d;bap;request from Christoph Spirig] Support ECMWF monthly and seasonal
+       forecasts
+       > new bi-linear interpolation algorithm for location_to_gridpoint, taking
+         into account land-sea mask (Christoph Spirig will provide the algorithm)
      + [1d] Implement numberOfVgridUsed
        (old ivctype; set lowest_full_level and sc_vc_type_* ...)
      + [2d] Add/consolidate support for
-       > tiles (fxtr, GRIB1/2, NC)
        > coding of EPS perturbation (GRIB2)
        > coding of generic EPS quantiles difference (GRIB2)
        > coding of EPS probabilities with respect to reference distribution (GRIB2)
        > coding of kilometric grids (GRIB2 - Need of WMO extension?)
      + [2d] Extend logical mask syntax (implemented in 'build_condition_mask')
-       > DEFINED for fields /= rundef (e.g. DEFINED(TOT_PREC))
        > support comparison between two fields (e.g. f1 < f2)
      + [2d] Automatic generation of short names and (internal) dictionary entries
        for unrecognized fields
@@ -288,19 +265,12 @@
        > implementation: Fortran unformatted files, each field & validation date
          coded using an extended ty_gb_field type
      + [2w] Consolidate horizontal re-gridding
-       > consolidate user interface
-         + same for in_regrid as for out_regrid
-         + split *_regrid_method in *_regrid_method and *_regrid_method_source
-         + add interface to support multiple methods, with applicability depending on field
        > consolidate weighted average and exp-weight by using a weighting function
          which is flat in the neighbourhood of the target grid point (to not over-
          emphasize the influence of the nearest grid point when interpolating from
          fine to coarse grid)
        > consolidate 'dominant' by using exactly the number of classes present in the
          source data set for building the histogram
-
-###### Priority low
-
      + [1w] Support time granularity up to 1 second
        > currently one minute is the smallest granularity
        > useful for model output expressed in time steps
@@ -313,8 +283,6 @@
 ###### Priority high
 
      + [-> PERM] Improve clarity of diagnostic
-     + [<1d] Check that iteration keywords are properly ordered in namelist
-       (copy&paste easily leads to mixing iteration keywords) 
      + [3d] Consolidate and simplify usage of INCORE
        > check & improve diagnostics 
          (e.g. multi-time levels usage)
@@ -329,7 +297,7 @@
           on the same grid is stored in INCORE)
       
 
-###### Priority medium
+###### Priority low
 
      + [1d] Improve diagnostic on field size estimation (compare effective size to
        estimated size and issue a usage diagnostic when they differ; this
@@ -338,9 +306,6 @@
        is not robust with respect to rounding errors (selected grid point may
        jump with infinitely small differences of geo. coordinates); such grid
        points should be flagged
-
-###### Priority low
-
      + [1d] Diagnostic from field operator: use extend tag 'procedure [operator]: '
      + [3d] Make namelist and resources case independant (i.e. normalize all strings)
 
@@ -351,20 +316,18 @@
 
 ###### Priority high
 
-     + [-> 14.1.0] [1w;with support of CSCS/DWD] [issue #48]
+     + [1w;with support of CSCS/DWD] [issue #48]
        Additional compiler for regression suite (ifort, PGI ...)
-     + [-> 14.1.0] [jmb/bap;4w] [issue #10]
+     + [4w] [issue #10]
        Consolidate regression suite
        > Add tests of fx tools
        > Large differences for non-significative values should be disgarded
          (in particular values which are almost 0)
        > Reduce size of tests when meaningfull (but keep some large tests)
 
-###### Priority medium
+###### Priority low
 
      + [1d] Check in Makefile that compiler supports nested OMP (minimum release value)
-
-###### Priority low
 
 
 ---------
@@ -377,11 +340,8 @@
      + [3d] New fxcompare tool
      + [<1d] add option --record to fxfilter, to select a specific record
      + [1d] grins default dictionary should be dictionary_default.txt
-     + Adapt all tools to use the same packing algorithm on output as on input
-       (best solution is to add a fieldextra functionality for that, e.g.
-        out_type_packing = "keep")
 
-###### Priority medium
+###### Priority low
 
      + [5d] New tool to extract data from model output at specified locations
        and for specified fields (and ...), used within R to facilitate access
@@ -392,9 +352,6 @@
          (modify fxtr to print short name and level as 2 first values when this
           option is used, in wrapper script pipe fxtr output to sort
           -k1,1 -k2.1nb,2.5nb ... or something similar)
-
-###### Priority low
-
      + [3d] New fxderive [--epsmean | --epsmedian | --quantile --percentile=p]
 
 ---------
@@ -407,14 +364,10 @@
        > README.user integrated in GitHub with MarkDown language
        > cookbook integrated with active links to README.user for namelist keys
 
-###### Priority medium
-
-     + [4w] Consolidate / extend developer documentation
-
 ###### Priority low
 
-     + [2w] Documentation in LaTeX
-       > Write a tutorial (use intro ppt as basis, COSMO technical report)
+     + [4w] Consolidate / extend developer documentation
+     + [2w] Create tutorial
 
 
 ---------
@@ -425,13 +378,10 @@
 
      + [jmb;3d] [issue #12]
        Fieldextra life cycle
-       > stakeholders: MeteoSwiss, COSMO (in particular DWD, USAM, ARPAE)
        > evaluate software life cycle in view of future applications  
          (e.g. horizontal grid with O(10^7) points, new hardware architectures)
        > do not forget to remove unused features
      + [jmb;3d] [issue #152]
        Fieldextra licensing issues 
-
-###### Priority medium
 
 ###### Priority low
