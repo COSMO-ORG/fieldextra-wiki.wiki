@@ -23,6 +23,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v13.4.0](#v13.4.0), [v13.4.1](#v13.4.1), [v13.4.2](#v13.4.2), [v13.4.3](#v13.4.3)
 * [v14.0.0](#v14.0.0)
 * [v14.1.0](#v14.1.0)
+* [v14.2.0](#v14.2.0)
 
 
 <a name="v11.0.0"></a>
@@ -996,4 +997,30 @@ NA
 * regression suite : support more slurm options,support parallel execution
 * regression suite : make it resilient against changes of compilers and platforms
 
+
+<a name="v14.2.0"></a>
+### v14.2.0, released on 20.06.2023
+
+*Products*
+NA
+
+*Operators*
+* add compatibility of in_crop_size with ICON grid
+
+*Runtime*
+* optimize hoper on unstructured grid when large neighborhood are used
+
+*Tools*
+* fx_transform now as separate Python module, but integrated in fx package
+* grins: data extraction: express undefined as 'undef' (instead of numeric flag)
+
+*Diagnostic*
+NA
+
+*Others*
+* bug corrections (crasher when using some interpolation methods ...)
+* increases mx_members from 100 to 150
+* add fx arguments --help, --version and --signature
+* regression suite : new test_fxtool
+* regression suite : improve robustness against change of compiler version
 
