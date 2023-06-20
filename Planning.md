@@ -1,10 +1,9 @@
 ### Fieldextra planning (list of possible developments, see also GitHub issues)
 
 #### Next release
-* **v14.2.0** 
-  June 2023 :
-  Tile support, consolidate fx_transform, consolidate NetCDF export,
-  consolidate regression suite, consolidate fx tools 
+* **v14.3.0** 
+  October 2023 :
+  Tile support, crop support on ICON grid, consolidate regression suite
 
 #### Possible code development
 * [Bug corrections](#bug)
