@@ -24,6 +24,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.0.0](#v14.0.0)
 * [v14.1.0](#v14.1.0)
 * [v14.2.0](#v14.2.0)
+* [v14.3.0](#v14.3.0)
 
 
 <a name="v11.0.0"></a>
@@ -1023,4 +1024,34 @@ NA
 * add fx arguments --help, --version and --signature
 * regression suite : new test_fxtool
 * regression suite : improve robustness against change of compiler version
+
+
+<a name="v14.3.0"></a>
+### v14.3.0, released on 31.08.2023
+
+*Products*
+* add support of spatial tiles (GRIB 2, NetCDF, TMPL_BASE, tools)
+* support for model configuration "kenda-ch1"
+* GRIB 2 import : support time coded in second (if multiple of minute)
+* GRIB 2 import : take into account local use for product definition template
+
+*Operators*
+NA
+
+*Runtime*
+NA
+
+*Tools*
+* grins : new options --mtype, --levid, and --tileid
+* grins : new group options -0, -1, and -2 (pre-selected information)
+* fxfilter : new option --tile_only
+* all : improved detection of type of input
+
+*Diagnostic*
+NA
+
+*Others*
+* bug corrections (NAN in namelist logical expressions...)
+* regression suite : add support for testing fx tools
+
 

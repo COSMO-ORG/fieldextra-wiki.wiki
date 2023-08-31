@@ -1,9 +1,9 @@
 ### Fieldextra planning (list of possible developments, see also GitHub issues)
 
 #### Next release
-* **v14.3.0** 
-  October 2023 :
-  Tile support, crop support on ICON grid, consolidate regression suite
+* **v14.4.0** 
+  December 2023 :
+  Crop support on ICON grid, consolidated obs support, consolidate regression suites
 
 #### Possible code development
 * [Bug corrections](#bug)
