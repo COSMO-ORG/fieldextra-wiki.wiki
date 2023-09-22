@@ -25,6 +25,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.1.0](#v14.1.0)
 * [v14.2.0](#v14.2.0)
 * [v14.3.0](#v14.3.0)
+* [v14.3.1](#v14.3.1)
 
 
 <a name="v11.0.0"></a>
@@ -1055,3 +1056,25 @@ NA
 * regression suite : add support for testing fx tools
 
 
+<a name="v14.3.1"></a>
+### v14.3.1, released on 22.09.2023
+
+*Products*
+NA
+
+*Operators*
+NA
+
+*Runtime*
+NA
+
+*Tools*
+NA
+
+*Diagnostic*
+NA
+
+*Others*
+* bug corrections (too much memory allocated in some cases)
+* add fx argument --syntaxcheck
+* regression suite : improve support for automatic performance check
