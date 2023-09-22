@@ -950,7 +950,7 @@ NA
 * consolidate and extend regression scripts for tst_opr
 
 <a name="v14.1.0"></a>
-### v14.1.0, released on 31.03.2022
+### v14.1.0, released on 31.03.2023
 
 *Products*
 * support for models "icon-ch1-eps", "icon-ch2-eps"
