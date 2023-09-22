@@ -1003,9 +1003,6 @@ NA
 <a name="v14.2.0"></a>
 ### v14.2.0, released on 20.06.2023
 
-*Products*
-NA
-
 *Operators*
 * add compatibility of in_crop_size with ICON grid
 
@@ -1015,9 +1012,6 @@ NA
 *Tools*
 * fx_transform now as separate Python module, but integrated in fx package
 * grins: data extraction: express undefined as 'undef' (instead of numeric flag)
-
-*Diagnostic*
-NA
 
 *Others*
 * bug corrections (crasher when using some interpolation methods ...)
@@ -1036,20 +1030,11 @@ NA
 * GRIB 2 import : support time coded in second (if multiple of minute)
 * GRIB 2 import : take into account local use for product definition template
 
-*Operators*
-NA
-
-*Runtime*
-NA
-
 *Tools*
 * grins : new options --mtype, --levid, and --tileid
 * grins : new group options -0, -1, and -2 (pre-selected information)
 * fxfilter : new option --tile_only
 * all : improved detection of type of input
-
-*Diagnostic*
-NA
 
 *Others*
 * bug corrections (NAN in namelist logical expressions...)
@@ -1058,21 +1043,6 @@ NA
 
 <a name="v14.3.1"></a>
 ### v14.3.1, released on 22.09.2023
-
-*Products*
-NA
-
-*Operators*
-NA
-
-*Runtime*
-NA
-
-*Tools*
-NA
-
-*Diagnostic*
-NA
 
 *Others*
 * bug corrections (too much memory allocated in some cases)
