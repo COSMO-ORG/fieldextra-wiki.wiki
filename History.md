@@ -26,6 +26,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.2.0](#v14.2.0)
 * [v14.3.0](#v14.3.0)
 * [v14.3.1](#v14.3.1)
+* [v14.3.2](#v14.3.2)
 
 
 <a name="v11.0.0"></a>
@@ -1048,3 +1049,18 @@ NA
 * bug corrections (too much memory allocated in some cases)
 * add fx argument --syntaxcheck
 * regression suite : improve support for automatic performance check
+
+
+<a name="v14.3.2"></a>
+### v14.3.2, released on 10.11.2023
+
+*Operators*
+* BRN, LAGTIME*: catch some corner cases
+* extend support of ICON grid: poper for statistical corrections
+
+*Others*
+* bug corrections (compatibility with Intel oneAPI compiler)
+* fx_transform, IFS input: support missing OMEGA
+* consolidate regression scripts
+* consolidate CI/CD
+
