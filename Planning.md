@@ -2,7 +2,7 @@
 
 #### Next release
 * **v14.4.0** 
-  January 2024 :
+  February 2024 :
   Crop support on ICON grid, consolidated obs support, consolidate regression suites
 
 #### Possible code development

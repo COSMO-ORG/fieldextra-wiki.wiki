@@ -27,6 +27,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.3.0](#v14.3.0)
 * [v14.3.1](#v14.3.1)
 * [v14.3.2](#v14.3.2)
+* [v14.3.3](#v14.3.3)
 
 
 <a name="v11.0.0"></a>
@@ -1063,4 +1064,24 @@ NA
 * fx_transform, IFS input: support missing OMEGA
 * consolidate regression scripts
 * consolidate CI/CD
+
+
+<a name="v14.3.3"></a>
+### v14.3.3, released on 12.12.2023
+
+*Products*
+* support of icon-d2-ruc
+* improve support of aerosol optical properties
+
+*Runtime*
+* some improved diagnostics
+
+*Tools*
+* fx_transform: avoid exception where U=V=0
+* fx_transform: more robust check of required fx resources
+
+*Others*
+* bug corrections (icontools inside check, non uniform validation time)
+* installation procedure: improved force mode, new release mode
+* regression suites: add hooks to support performance monitoring
 
