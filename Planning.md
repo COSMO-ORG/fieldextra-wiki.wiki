@@ -1,9 +1,9 @@
 ### Fieldextra planning (list of possible developments, see also GitHub issues)
 
 #### Next release
-* **v14.4.0** 
-  February 2024 :
-  Crop support on ICON grid, consolidated obs support, consolidate regression suites
+* **v14.4.1** 
+  April 2024 :
+  Crop support on ICON grid, performance monitoring, container
 
 #### Possible code development
 * [Bug corrections](#bug)
@@ -24,13 +24,14 @@
 ###### Priority high
 
 ###### Priority low
-     + [3d] Consolidate computation of product halo in fxtr_control:set_data_reduction
+
+     + Consolidate computation of product halo in fxtr_control:set_data_reduction
        > currently the algorithm is not 100% robust, e.g. when neighbourhood 
          probability or use_operator is used
        > halo may be overestimated, leading to a too large memory footprint;
          this should be catched, and the user should have the opportunity to
          set a halo manually
-     + [3d] Computation of neighbourhood in regridding algorithm does not take into
+     + Computation of neighbourhood in regridding algorithm does not take into
        account metric terms (euclidian distance in target coordinates system is used);
        this is a problem when interpolating to a (rotated) lat/lon grid with grid pole
        within the original grid
@@ -44,11 +45,11 @@
 
 ###### Priority low
 
-     + [3d] Move sorting along time dimension from store_field() to generate_output()
+     + Move sorting along time dimension from store_field() to generate_output()
        > in case the input records are sorted in decreasing date, the current 
          implementation is very inefficient: records are internally re-shuffled
          for each new contributing time plan (this is the case for some IFS files)
-     + [1w] Optimize fxtr_control
+     + Optimize fxtr_control
        > use on-line cache of processed namelist
        > review algorithms
        > code profiling to detect possible optimizations
@@ -87,9 +88,9 @@
 
 ###### Priority high
 
-     + [jmb;1w] [issue #117]
-       Consolidated usage of meta-information undef value
-       > Define iundef as the smallest integer which can be represented
+###### Priority low
+
+     + Consolidated usage of meta-information undef value
        > Always use iundef for 'undefined' (currently -1 is used in some cases);
          this requires for all meta-information: (1) consistent translation between
          GRIB and internal representation, in both directions, (2) for other format,
@@ -97,30 +98,24 @@
          (3) consistent translation from user defined value in internal representation.
        > systematically use grib_is_missing() and grib_set_missing() when working
          with GRIB 2 meta-information
-
-###### Priority low
-
-     + [3d] [issue #2]
-       Consolidated wind shear operators
+     + Consolidated wind shear operators
        > surface boundaries specified as namelist arguments
        > in GRIB 2, only use short names WSHEAR_INT and WSHEAR_DIFF
        > consider using the same kernel in procedures wind_shear() and
          wind_shear_differential()
-     + [1d] 
-       Introduce a second optional argument to the class of hoper sqmax..., taking the
+     + Introduce a second optional argument to the class of hoper sqmax..., taking the
        value 'tiled' or 'shifted' (i.e. one would have hoper='sqmax,r', or 
        hoper='sqmax,r,tiled', or hoper='sqmax,r,shifted')
-     + [1w] [issue #8]
-       Consolidate memory monitoring
+     + Consolidate memory monitoring
        > Add global memory monitoring of non instrumented libraries
          (currently icontool, rttov)
        > Keep track of memory usage for all repositories used in fxtr_storage
-     + [2d] Split fxtr_operator_generic (e.g. level reduction or not, cache or not)
-     + [2d] Replace call to external C procedures with BIND (see mail Oli on 22.09.14)
-     + [3d] Consolidate access to INCORE
+     + Split fxtr_operator_generic (e.g. level reduction or not, cache or not)
+     + Replace call to external C procedures with BIND (see mail Oli on 22.09.14)
+     + Consolidate access to INCORE
        > unified access to incore fields; curently access is provided by one of
          incore%*, incore_fields(:), get_incore_field(), get_incore_with_tag()
-     + [1w] Re-organize ty_fld_origin and ty_fld_product
+     + Re-organize ty_fld_origin and ty_fld_product
        > this is required to support observations
        > field_origin should contain all meta-information which is not essential
          for the correct behaviour of fieldextra - should be renamed to
@@ -129,32 +124,32 @@
          and data depending on field and validation date
        > rename sc_pcat_{radar,satellite} to sc_pcat_obs 
          (use new 'class' to differentiate)
-     + [2w] KIND specified for all REAL and all INTEGER, REAL explicitely set to
+     + KIND specified for all REAL and all INTEGER, REAL explicitely set to
        32 bits (possible in fortran 2008), real_in_byte set accordingly
-     + [2d] Introduce in fxtr_operator_support an operator to compute the scalar product
+     + Introduce in fxtr_operator_support an operator to compute the scalar product
        of a vector field with the gradient of a scalar field; use it in
        geostrophic_wind() and  geostrophic_vorticity_advection()
-     + [2d] Unified interface to decide when two fields represent the same quantity
+     + Unified interface to decide when two fields represent the same quantity
        (used in field_compare, get_ic_field, get_fields, ...)
-     + [3d] Clean-up support_misc
+     + Clean-up support_misc
        > Replace parse_operator_definition(), parse_transformation() and
          parse_prototype() with a generic procedure, replace corresponding
          types with a generic type
-     + [3d] Clean-up fxtr_control
+     + Clean-up fxtr_control
        > handle io specifications as field specifications:
          introduce io_spec, extend io_spec_default, extend only_for_inout(),
          add populate_io_spec()
        > default format for generic output should be set in the corresponding
          write routine and not in this module
        > less module variables, use procedure arguments instead
-     + [1w] Replace POINTER with ALLOCATABLE in TYPE when possible (safer)
-     + [1w] GRIB 1 / GRIB 2 implementation
+     + Replace POINTER with ALLOCATABLE in TYPE when possible (safer)
+     + GRIB 1 / GRIB 2 implementation
        > support_grib1 error handling similar to support_grib2 (more verbose)
        > write_grib1 error handling similar to write_grib2 (more verbose)
        > decoding of model type and model name in support_grib1 similar to
          support_grib2 (table based, use common table where possible)
        > externalize look-up table for model name
-     + [2w] Consolidate ICON tools 
+     + Consolidate ICON tools 
        > integrate memory reservation and monitoring
        > introduce graceful exception handling in icon tools
          (currently exceptions detected in icon tools generate a program stop)
@@ -167,41 +162,35 @@
 
 ###### Priority high
 
-     + [jmb] 
-       Remove BLK_TABLE (obsolete option), DAT_TABLE, FLD_TABLE
-     + [jmb] 
-       Consolidate ASCII_TABLE output 
-       > improve support of meta-information when mixing PDF products
-       > new out_type_undeflabel, to allow 'NaN', '' or other literal
-         string to flag undefined values (?)
-     + [jmb,Tanja] 
-       Review and consolidate BLK_TABLE output 
+     + Remove BLK_TABLE (obsolete option), DAT_TABLE, FLD_TABLE
+     + Review and consolidate BLK_TABLE output 
        > global & data header
        > efficiency
        > code clean-up
-     + [jmb;1w] [issue #9]
-       Consolidate computation of SYNSAT products
+     + Consolidate computation of SYNSAT products
        > see modifications in COSMO release 5.3, procedure prepare_rttov_input()
        > add latest rttov library release
-     + [jmb;2d] [issue #130]
-       Update algorithms to compute HPBL and BRN (according to COSMO)
+     + Update algorithms to compute HPBL and BRN (according to COSMO)
 
 ###### Priority low
 
-     + [jmb] 
-       Add minimal support for unregistred field names
+     + Consolidate ASCII_TABLE output 
+       > improve support of meta-information when mixing PDF products
+       > new out_type_undeflabel, to allow 'NaN', '' or other literal
+         string to flag undefined values (?)
+     + Add minimal support for unregistred field names
        (to support e.g. fxfilter or other simple operations)
        > use NetCDF variable name when present
        > use UNKNOWN_i, i=1...n otherwise
-     + [1d] Check that all meta-information of a multi-levels field are
+     + Check that all meta-information of a multi-levels field are
        consistent (e.g. units, origin ...); otherwise, vertical operators may
        lead to unpredictable meta-information values
-     + [1w] Systematically check and track fields units
-     + [2d] Review gradient(), calc_sqrt(), and metric_coefs(); remove some restrictions
+     + Systematically check and track fields units
+     + Review gradient(), calc_sqrt(), and metric_coefs(); remove some restrictions
      + Use analytical formula to compute hydrostatique inter-/extrapolation
        (mail U.Blahak 09.2017, implemented in INT2LM)
-     + [1d] Check internal coding of gamma angle for rotated lat/lon grids
-     + Evaluate use of COSMO observation operators library
+     + Check internal coding of gamma angle for rotated lat/lon grids
+     + Evaluate use of DWD observation operators library
      + Evaluate use of Davide GIS library
 
 
@@ -211,7 +200,7 @@
 
 ###### Priority high
 
-     + [1w; request from Daniel] Consolidate support of gridded observations
+     + Consolidate support of gridded observations
        > code clean-up
          (consistent values of model_name and model_type, namelist, resources ...)
          (distinct dictionary? if yes, automatic detection of dictionary ... grins)
@@ -236,41 +225,40 @@
 
 ###### Priority low
 
-     + [3d] Add possibility to restrict any operator to some geographical subdomain
-        (e.g. region, frame; with identity operator outside of the subdomain)
-     + [1d;bap;request from Christoph Spirig] Support ECMWF monthly and seasonal
+     + Add possibility to restrict any operator to some geographical subdomain
+       (e.g. region, frame; with identity operator outside of the subdomain)
+     + [request from Christoph Spirig] Support ECMWF monthly and seasonal
        forecasts
        > new bi-linear interpolation algorithm for location_to_gridpoint, taking
          into account land-sea mask (Christoph Spirig will provide the algorithm)
-     + [1d] Implement numberOfVgridUsed
+     + Implement numberOfVgridUsed
        (old ivctype; set lowest_full_level and sc_vc_type_* ...)
-     + [2d] Add/consolidate support for
+     + Add/consolidate support for
        > coding of EPS perturbation (GRIB2)
        > coding of generic EPS quantiles difference (GRIB2)
        > coding of EPS probabilities with respect to reference distribution (GRIB2)
        > coding of kilometric grids (GRIB2 - Need of WMO extension?)
-     + [2d] Extend logical mask syntax (implemented in 'build_condition_mask')
+     + Extend logical mask syntax (implemented in 'build_condition_mask')
        > support comparison between two fields (e.g. f1 < f2)
-     + [2d] Automatic generation of short names and (internal) dictionary entries
+     + Automatic generation of short names and (internal) dictionary entries
        for unrecognized fields
-     + [3d;request from waa] Transfer COSMO smoother() in fieldextra
-     + [3d] Support bitmap for coding undefined values in GRIB 1
+     + Transfer COSMO smoother() in fieldextra
+     + Support bitmap for coding undefined values in GRIB 1
        (introduce global switch in &GlobalSettings to choose mode of undef coding;
         default value is bitmap)
-     + [1w] [issue #49]
-       New import / export format for temporary files
+     + New import / export format for temporary files
        > instead of GRIB
        > support for arbitrary list of points (list of locations)
        > implementation: Fortran unformatted files, each field & validation date
          coded using an extended ty_gb_field type
-     + [2w] Consolidate horizontal re-gridding
+     + Consolidate horizontal re-gridding
        > consolidate weighted average and exp-weight by using a weighting function
          which is flat in the neighbourhood of the target grid point (to not over-
          emphasize the influence of the nearest grid point when interpolating from
          fine to coarse grid)
        > consolidate 'dominant' by using exactly the number of classes present in the
          source data set for building the histogram
-     + [1w] Support time granularity up to 1 second
+     + Support time granularity up to 1 second
        > currently one minute is the smallest granularity
        > useful for model output expressed in time steps
 
@@ -282,7 +270,7 @@
 ###### Priority high
 
      + [-> PERM] Improve clarity of diagnostic
-     + [3d] Consolidate and simplify usage of INCORE
+     + Consolidate and simplify usage of INCORE
        > check & improve diagnostics 
          (e.g. multi-time levels usage)
        > make computation of derived fields more intuitive (led)
@@ -298,15 +286,15 @@
 
 ###### Priority low
 
-     + [1d] Improve diagnostic on field size estimation (compare effective size to
+     + Improve diagnostic on field size estimation (compare effective size to
        estimated size and issue a usage diagnostic when they differ; this
        makes diagnostic when using __ALL__ ... redundant)
-     + [2d] Search algorithm used to associate geo. coordinates with grid points
+     + Search algorithm used to associate geo. coordinates with grid points
        is not robust with respect to rounding errors (selected grid point may
        jump with infinitely small differences of geo. coordinates); such grid
        points should be flagged
-     + [1d] Diagnostic from field operator: use extend tag 'procedure [operator]: '
-     + [3d] Make namelist and resources case independant (i.e. normalize all strings)
+     + Diagnostic from field operator: use extend tag 'procedure [operator]: '
+     + Make namelist and resources case independant (i.e. normalize all strings)
 
 
 ---------
@@ -315,18 +303,13 @@
 
 ###### Priority high
 
-     + [1w;with support of CSCS/DWD] [issue #48]
-       Additional compiler for regression suite (ifort, PGI ...)
-     + [4w] [issue #10]
-       Consolidate regression suite
-       > Add tests of fx tools
-       > Large differences for non-significative values should be disgarded
-         (in particular values which are almost 0)
+     + Additional compiler for regression suite (ifort, PGI ...)
+     + Consolidate regression suite
        > Reduce size of tests when meaningfull (but keep some large tests)
 
 ###### Priority low
 
-     + [1d] Check in Makefile that compiler supports nested OMP (minimum release value)
+     + Check in Makefile that compiler supports nested OMP (minimum release value)
 
 
 ---------
@@ -335,23 +318,23 @@
 
 ###### Priority high
 
-     + [2w] Re-write in Python
-     + [3d] New fxcompare tool
-     + [<1d] add option --record to fxfilter, to select a specific record
-     + [1d] grins default dictionary should be dictionary_default.txt
+     + Re-write in Python
+     + New fxcompare tool
+     + Add option --record to fxfilter, to select a specific record
+     + grins default dictionary should be dictionary_default.txt
 
 ###### Priority low
 
-     + [5d] New tool to extract data from model output at specified locations
+     + New tool to extract data from model output at specified locations
        and for specified fields (and ...), used within R to facilitate access
        to archived model data (see mail Andreas Pauling)
-     + [2d] Improve grins
+     + Improve grins
        > standard output: extend level information, format
        > add option to produce a sorted TOC, using short name and level as keys
          (modify fxtr to print short name and level as 2 first values when this
           option is used, in wrapper script pipe fxtr output to sort
           -k1,1 -k2.1nb,2.5nb ... or something similar)
-     + [3d] New fxderive [--epsmean | --epsmedian | --quantile --percentile=p]
+     + New fxderive [--epsmean | --epsmedian | --quantile --percentile=p]
 
 ---------
 ##### Documentation <a name="docu"></a>
@@ -365,8 +348,8 @@
 
 ###### Priority low
 
-     + [4w] Consolidate / extend developer documentation
-     + [2w] Create tutorial
+     + Consolidate / extend developer documentation
+     + Create tutorial
 
 
 ---------
@@ -375,12 +358,6 @@
 
 ###### Priority high
 
-     + [jmb;3d] [issue #12]
-       Fieldextra life cycle
-       > evaluate software life cycle in view of future applications  
-         (e.g. horizontal grid with O(10^7) points, new hardware architectures)
-       > do not forget to remove unused features
-     + [jmb;3d] [issue #152]
-       Fieldextra licensing issues 
+     + Fieldextra licensing issues 
 
 ###### Priority low

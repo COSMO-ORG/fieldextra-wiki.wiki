@@ -28,6 +28,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.3.1](#v14.3.1)
 * [v14.3.2](#v14.3.2)
 * [v14.3.3](#v14.3.3)
+* [v14.4.0](#v14.4.0)
 
 
 <a name="v11.0.0"></a>
@@ -1084,4 +1085,35 @@ NA
 * bug corrections (icontools inside check, non uniform validation time)
 * installation procedure: improved force mode, new release mode
 * regression suites: add hooks to support performance monitoring
+
+
+<a name="v14.4.0"></a>
+### v14.4.0, released on 06.02.2024
+
+*Products*
+* locations can also be derived from FIS (instead of HSURF)
+* regions sides are closer to geodesics
+* regions can be derived natively on the ICON grid
+* vertical cross-sections can be computed natively on the ICON grid
+* MADUK product can be derived for fields defined on the ICON grid
+
+*Operators*
+* more flexibility to set typeOfGeneratingProcess
+* operator to associate a unique index to each region (hoper="regidx,s")
+
+*Runtime*
+* improve some run time diagnostics (potential under/overflow...)
+
+*Tools*
+* grins: more robust decoding of GRIB 2 messages
+* fx_transform: robust against ridiculously small pollen snc values
+
+*CI/CD*
+* new installation flag --release-installation (env checks, unique fx_transform name)
+* revise all jenkins plans
+
+*Others*
+* bug corrections (undefined flag, grins...)
+* internal code clean-up
+
 
