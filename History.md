@@ -24,11 +24,8 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.0.0](#v14.0.0)
 * [v14.1.0](#v14.1.0)
 * [v14.2.0](#v14.2.0)
-* [v14.3.0](#v14.3.0)
-* [v14.3.1](#v14.3.1)
-* [v14.3.2](#v14.3.2)
-* [v14.3.3](#v14.3.3)
-* [v14.4.0](#v14.4.0)
+* [v14.3.0](#v14.3.0), [v14.3.1](#v14.3.1), [v14.3.2](#v14.3.2), [v14.3.3](#v14.3.3)
+* [v14.4.0](#v14.4.0), [v14.4.1](#v14.4.1)
 
 
 <a name="v11.0.0"></a>
@@ -1116,4 +1113,17 @@ NA
 * bug corrections (undefined flag, grins...)
 * internal code clean-up
 
+
+<a name="v14.4.1"></a>
+### v14.4.1, released on 06.04.2024
+
+*Products*
+* extended support for ICON GRIB 1 output (on regular grid)
+* support of icon-alp05-eps configuration
+
+*Operators*
+* support undef in computation of EPS derived products
+
+*Tools*
+* fx_transform: new template to upscale icon-ch1 to cosmo-e config
 

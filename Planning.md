@@ -1,8 +1,8 @@
 ### Fieldextra planning (list of possible developments, see also GitHub issues)
 
 #### Next release
-* **v14.4.1** 
-  April 2024 :
+* **v14.4.2** 
+  *** 2024 :
   Crop support on ICON grid, performance monitoring, container
 
 #### Possible code development
