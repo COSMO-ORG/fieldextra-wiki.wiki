@@ -24,9 +24,8 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.0.0](#v14.0.0)
 * [v14.1.0](#v14.1.0)
 * [v14.2.0](#v14.2.0)
-* [v14.3.0](#v14.3.0)
-* [v14.3.1](#v14.3.1)
-* [v14.3.2](#v14.3.2)
+* [v14.3.0](#v14.3.0), [v14.3.1](#v14.3.1), [v14.3.2](#v14.3.2), [v14.3.3](#v14.3.3)
+* [v14.4.0](#v14.4.0), [v14.4.1](#v14.4.1)
 * [v15.0.0](#v15.0.0)
 
 
@@ -1066,6 +1065,70 @@ NA
 * consolidate CI/CD
 
 
+<a name="v14.3.3"></a>
+### v14.3.3, released on 12.12.2023
+
+*Products*
+* support of icon-d2-ruc
+* improve support of aerosol optical properties
+
+*Runtime*
+* some improved diagnostics
+
+*Tools*
+* fx_transform: avoid exception where U=V=0
+* fx_transform: more robust check of required fx resources
+
+*Others*
+* bug corrections (icontools inside check, non uniform validation time)
+* installation procedure: improved force mode, new release mode
+* regression suites: add hooks to support performance monitoring
+
+
+<a name="v14.4.0"></a>
+### v14.4.0, released on 06.02.2024
+
+*Products*
+* locations can also be derived from FIS (instead of HSURF)
+* regions sides are closer to geodesics
+* regions can be derived natively on the ICON grid
+* vertical cross-sections can be computed natively on the ICON grid
+* MADUK product can be derived for fields defined on the ICON grid
+
+*Operators*
+* more flexibility to set typeOfGeneratingProcess
+* operator to associate a unique index to each region (hoper="regidx,s")
+
+*Runtime*
+* improve some run time diagnostics (potential under/overflow...)
+
+*Tools*
+* grins: more robust decoding of GRIB 2 messages
+* fx_transform: robust against ridiculously small pollen snc values
+
+*CI/CD*
+* new installation flag --release-installation (env checks, unique fx_transform name)
+* revise all jenkins plans
+
+*Others*
+* bug corrections (undefined flag, grins...)
+* internal code clean-up
+
+
+<a name="v14.4.1"></a>
+### v14.4.1, released on 06.04.2024
+
+*Products*
+* extended support for ICON GRIB 1 output (on regular grid)
+* support of icon-alp05-eps configuration
+
+*Operators*
+* support undef in computation of EPS derived products
+
+*Tools*
+* fx_transform: new template to upscale icon-ch1 to cosmo-e config
+
+
 <a name="v15.0.0"></a>
 ### v15.0.0, released on 24.05.2024
 
@@ -1088,5 +1151,4 @@ NA
 *Others*
 * bug corrections (METEOG, fxclone)
 * internal code clean-up
-
 
