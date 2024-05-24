@@ -27,6 +27,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.3.0](#v14.3.0)
 * [v14.3.1](#v14.3.1)
 * [v14.3.2](#v14.3.2)
+* [v15.0.0](#v15.0.0)
 
 
 <a name="v11.0.0"></a>
@@ -1063,4 +1064,29 @@ NA
 * fx_transform, IFS input: support missing OMEGA
 * consolidate regression scripts
 * consolidate CI/CD
+
+
+<a name="v15.0.0"></a>
+### v15.0.0, released on 24.05.2024
+
+**Minimal release for MeteoSwiss ICON22 production**
+
+*Products*
+* additional entries in dictionary for ICON-ART
+* full support of ICON grid description files produced by ICONSUB
+* new option out_type_variation="fake_regular_grid" (ASCII_TABLE, XLS_TABLE)
+
+*Operators*
+* "new_field_id" derive additional information from active dictionary (GRIB 2 PDT)
+* new regridding methods to strictly takes nearest neighbour value even if undef
+* ICON subgrid extraction through use of in_regrid is much more efficient
+
+*Tools*
+* fx_transform: icon upscaling for ic: also transform 2d pollen fields
+* fxcrop: new option --subgrid to extract a subdomain of an ICON grid
+
+*Others*
+* bug corrections (METEOG, fxclone)
+* internal code clean-up
+
 

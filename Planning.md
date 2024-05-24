@@ -1,9 +1,10 @@
 ### Fieldextra planning (list of possible developments, see also GitHub issues)
 
 #### Next release
-* **v14.4.0** 
-  January 2024 :
-  Crop support on ICON grid, consolidated obs support, consolidate regression suites
+* **v15.1.0** 
+  September 2024 :
+  Consolidate fx_transform
+  Container, performance monitoring, regression suite, CI/CD
 
 #### Possible code development
 * [Bug corrections](#bug)
@@ -320,8 +321,6 @@
      + [4w] [issue #10]
        Consolidate regression suite
        > Add tests of fx tools
-       > Large differences for non-significative values should be disgarded
-         (in particular values which are almost 0)
        > Reduce size of tests when meaningfull (but keep some large tests)
 
 ###### Priority low
@@ -343,8 +342,7 @@
 ###### Priority low
 
      + [5d] New tool to extract data from model output at specified locations
-       and for specified fields (and ...), used within R to facilitate access
-       to archived model data (see mail Andreas Pauling)
+       and for specified fields (and ...)
      + [2d] Improve grins
        > standard output: extend level information, format
        > add option to produce a sorted TOC, using short name and level as keys
