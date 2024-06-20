@@ -26,7 +26,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.2.0](#v14.2.0)
 * [v14.3.0](#v14.3.0), [v14.3.1](#v14.3.1), [v14.3.2](#v14.3.2), [v14.3.3](#v14.3.3)
 * [v14.4.0](#v14.4.0), [v14.4.1](#v14.4.1)
-* [v15.0.0](#v15.0.0)
+* [v15.0.0](#v15.0.0), [v15.0.1](#v15.0.1)
 
 
 <a name="v11.0.0"></a>
@@ -1151,4 +1151,16 @@ NA
 *Others*
 * bug corrections (METEOG, fxclone)
 * internal code clean-up
+
+
+<a name="v15.0.1"></a>
+### v15.0.1, released on 20.06.2024
+
+*Operators*
+* BRN operator: new out_mode_brn_vmin to set minimal wind velocity
+
+*Others*
+* bug corrections (exclude/include_all mode and in_regrid, icon subgrid)
+
+
 
