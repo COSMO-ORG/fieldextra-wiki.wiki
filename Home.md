@@ -2,13 +2,11 @@
 
 * [Fieldextra overview (PDF download)][overview]
 * [Fieldextra first contact (PDF download)][first_contact]
-* [Icon tools documentation (PDF download)][icon_tools]
 * [Fieldextra history (summary)][history]
 * [Fieldextra usage and contact persons][usage]
 
 [overview]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/0_Overview.pdf
 [first_contact]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/1_FirstContact.pdf
-[icon_tools]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/2_icontools.pdf
 [history]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/History
 [usage]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/Usage
 
