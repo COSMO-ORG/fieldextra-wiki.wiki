@@ -9,7 +9,7 @@
 [history]: https://github.com/COSMO-ORG/fieldextra-wiki/wiki/History
 
 
-## Use of fieldextra on new ECMWF platform (aa)
+## Use of fieldextra on new ECMWF platform (atos)
 
 Before starting fieldextra it is necessary to relax system limits imposed on size of
 stack, and to correctly set the OpenMP environment. In addition, fieldextra has been 
