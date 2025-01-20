@@ -1163,4 +1163,37 @@ NA
 * bug corrections (exclude/include_all mode and in_regrid, icon subgrid)
 
 
+<a name="v15.1.0"></a>
+### v15.1.0, released on 17.01.2024
+
+*Products*
+* support additional WMO level types (14, 17, 18)
+* consolidate support of GRIB2 in case both local and wmo codes exist (out_type_prefered_g2code)
+
+*Operators*
+* consolidate voper (full support of undef values)
+* consolidate support of tiles (tag in operators)
+* extend set_level_property (new surface types)
+* correct order of application of new_field_id (in last iteration)
+
+*Runtime*
+* add/improve some diagnostics
+
+*Tools*
+* consolidate build_fieldextra and setup scripts (target 'from-cloud', portability)
+* consolidate fx_transform (use miniconda from conda-forge channel)
+* consolidate grins (--fullname)
+
+*CI/CD*
+* consolidate regression suites (re-organize, trim/extend, accelerate)
+* new ICON specific examples in cookbook
+
+*Others*
+* bug corrections (fill_undef, integ_snow, BLK_TABLE)
+* remove some obsolete features (output formats, MCH operators)
+* some code cleanup (readibility, compatibility with gcc 12.3.0)
+* update most libraries
+* re-structure documentation
+* first step to support containerization
+
 
