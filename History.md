@@ -1165,7 +1165,7 @@ NA
 
 
 <a name="v15.1.0"></a>
-### v15.1.0, released on 17.01.2024
+### v15.1.0, released on 17.01.2025
 
 *Products*
 * support additional WMO level types (14, 17, 18)
