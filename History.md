@@ -26,7 +26,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.2.0](#v14.2.0)
 * [v14.3.0](#v14.3.0), [v14.3.1](#v14.3.1), [v14.3.2](#v14.3.2), [v14.3.3](#v14.3.3)
 * [v14.4.0](#v14.4.0), [v14.4.1](#v14.4.1)
-* [v15.0.0](#v15.0.0), [v15.0.1](#v15.0.1)
+* [v15.0.0](#v15.0.0), [v15.0.1](#v15.0.1), [v15.0.2](#v15.0.2), [v15.0.3](#v15.0.3)
 * [v15.1.0](#v15.1.0)
 
 
@@ -1155,13 +1155,27 @@ NA
 
 
 <a name="v15.0.1"></a>
-### v15.0.1, released on 20.06.2024
+### v15.0.1, released on 20.06.2024 (hotfix based on v15.0.0)
 
 *Operators*
 * BRN operator: new out_mode_brn_vmin to set minimal wind velocity
 
 *Others*
 * bug corrections (exclude/include_all mode and in_regrid, icon subgrid)
+
+
+<a name="v15.0.2"></a>
+### v15.0.2, released on 07.11.2024 (hotfix based on v15.0.1)
+
+*Products*
+* Support new GRIB 2 level types (17)
+
+
+<a name="v15.0.3"></a>
+### v15.0.3, released on 26.03.2025 (hotfix based on v15.0.2)
+
+*Others*
+* bug corrections (too many missing time levels)
 
 
 <a name="v15.1.0"></a>
@@ -1172,6 +1186,7 @@ NA
 * consolidate support of GRIB2 in case both local and wmo codes exist (out_type_prefered_g2code)
 
 *Operators*
+* BRN operator: new out_mode_brn_vmin to set minimal wind velocity
 * consolidate voper (full support of undef values)
 * consolidate support of tiles (tag in operators)
 * extend set_level_property (new surface types)
@@ -1190,7 +1205,7 @@ NA
 * new ICON specific examples in cookbook
 
 *Others*
-* bug corrections (fill_undef, integ_snow, BLK_TABLE)
+* bug corrections (fill_undef, integ_snow, BLK_TABLE, NetCDF import, exclude/include_all mode and in_regrid, icon subgrid)
 * remove some obsolete features (output formats, MCH operators)
 * some code cleanup (readibility, compatibility with gcc 12.3.0)
 * update most libraries
