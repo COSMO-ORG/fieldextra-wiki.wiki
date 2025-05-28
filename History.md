@@ -28,6 +28,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.4.0](#v14.4.0), [v14.4.1](#v14.4.1)
 * [v15.0.0](#v15.0.0), [v15.0.1](#v15.0.1), [v15.0.2](#v15.0.2), [v15.0.3](#v15.0.3)
 * [v15.1.0](#v15.1.0)
+* [v15.2.0](#v15.2.0)
 
 
 <a name="v11.0.0"></a>
@@ -1212,4 +1213,24 @@ NA
 * re-structure documentation
 * first step to support containerization
 
+
+<a name="v15.2.0"></a>
+### v15.2.0, released on 28.05.2025
+
+*Products*
+* support additional EDZW level types (206, 207, 208, and 209)
+
+*Operators*
+* ASOD_S_OS : new operator, with parents ASWDIR_S_OS and ASWDIFD_S
+* meteorological operators: consolidate undef support
+
+*Tools*
+* consolidate installation script build_fieldextra.bash
+
+*CI/CD*
+* major consolidation of regression suite
+
+*Others*
+* bug corrections (interpolation between ICON and kilometric grid, too many missing time levels)
+* major consolidation of documentation, in particular for developers
 
