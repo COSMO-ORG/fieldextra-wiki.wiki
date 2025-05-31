@@ -1225,12 +1225,12 @@ NA
 * meteorological operators: consolidate undef support
 
 *Tools*
-* consolidate installation script build_fieldextra.bash
+* consolidate installation script build_fieldextra.bash (docu, externalized config, support opr regression)
 
 *CI/CD*
-* major consolidation of regression suite
+* major consolidation of regression suite (opr regression @ MCH production machine)
 
 *Others*
-* bug corrections (interpolation between ICON and kilometric grid, too many missing time levels)
-* major consolidation of documentation, in particular for developers
+* bug corrections (interpolation from ICON to kilometric grid, too many missing time levels, ecCodes OpenMP performances)
+* major consolidation of documentation, in particular for developers (./documentation/README.developer)
 
