@@ -28,7 +28,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v14.4.0](#v14.4.0), [v14.4.1](#v14.4.1)
 * [v15.0.0](#v15.0.0), [v15.0.1](#v15.0.1), [v15.0.2](#v15.0.2), [v15.0.3](#v15.0.3)
 * [v15.1.0](#v15.1.0)
-* [v15.2.0](#v15.2.0)
+* [v15.2.0](#v15.2.0), [v15.2.1](#v15.2.1)
 
 
 <a name="v11.0.0"></a>
@@ -1233,4 +1233,20 @@ NA
 *Others*
 * bug corrections (interpolation from ICON to kilometric grid, too many missing time levels, ecCodes OpenMP performances)
 * major consolidation of documentation, in particular for developers (./documentation/README.developer)
+
+
+<a name="v15.2.1"></a>
+### v15.2.1, released on 22.07.2025
+
+*Tools*
+* consolidate installation script (libraries, release installtion ...)
+
+*CI/CD*
+* performance monitoring (uniform summary log files, documentation, replace 'top')
+
+*Others*
+* bug corrections (parallel import)
+* code cleanup and improvements (memory management, main & kernel)
+* documentation (INSTALLATION, README.developer)
+
 
