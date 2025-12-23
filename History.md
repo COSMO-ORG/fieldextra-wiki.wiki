@@ -29,6 +29,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v15.0.0](#v15.0.0), [v15.0.1](#v15.0.1), [v15.0.2](#v15.0.2), [v15.0.3](#v15.0.3)
 * [v15.1.0](#v15.1.0)
 * [v15.2.0](#v15.2.0), [v15.2.1](#v15.2.1)
+* [v16.0.0](#v16.0.0)
 
 
 <a name="v11.0.0"></a>
@@ -1249,4 +1250,23 @@ NA
 * code cleanup and improvements (memory management, main & kernel)
 * documentation (INSTALLATION, README.developer)
 
+
+<a name="v16.0.0"></a>
+### v16.0.0, released on 31.12.2025
+
+*Products*
+* support for model configuration "rea-l-ch1" 
+
+*CI/CD*
+* consolidate information provided in performance stamp
+* consolidate regression "test_fxtool" (remove hard coded dependency on $SCRATCH)
+
+*Others*
+* bug corrections (memory usage reporting, cloning diagnostic, netcdf-c installation)
+* more robust setting of ecCodes environment
+* consolidate packaging script "create_distribution_package.bash"
+* consolidate build script "build_fieldextra.bash" (target, checks)
+* consolidate fx_transform (documentation, style tests, install script)
+* documentation (README.developer)
+* new code owner is Petra Baumann (petra.baumann@meteoswiss.ch)
 
