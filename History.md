@@ -30,6 +30,7 @@ _See file admin/HISTORY for a detailed list!_
 * [v15.1.0](#v15.1.0)
 * [v15.2.0](#v15.2.0), [v15.2.1](#v15.2.1)
 * [v16.0.0](#v16.0.0)
+* [v16.1.0](#v16.1.0)
 
 
 <a name="v11.0.0"></a>
@@ -1269,4 +1270,23 @@ NA
 * consolidate fx_transform (documentation, style tests, install script)
 * documentation (README.developer)
 * new code owner is Petra Baumann (petra.baumann@meteoswiss.ch)
+
+<a name="v16.1.0"></a>
+### v16.1.0, released on 31.07.2026
+
+*Products*
+* support GRIB 2 coding defined by ECMWF IFS cycle 50r2
+
+*Tools*
+* new fx tool option "--in_size_vdate"
+* new fx_transform functionality (upscale ICON time-filtered increments)
+* consolidate fx_transform (new Python blueprint, miniforge instead of miniconda)
+
+*Others*
+* bug corrections in fx (interpolation from staggered grid, level types, more)
+* consolidate set of fx arguments (--syntaxcheck, --configcheck, --dirlist)
+* support new vCluster linard at CSCS
+* alternate installation using spack
+* support building, loading and running fx as container image
+
 
